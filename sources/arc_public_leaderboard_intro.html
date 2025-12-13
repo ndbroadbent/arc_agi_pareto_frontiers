@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Introducing the ARC-AGI Public Leaderboard</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A new leaderboard for frontier AI models measuring the ARC-AGI public task set." />
+	<meta property="og:title" content="Introducing the ARC-AGI Public Leaderboard" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:description" content="A new leaderboard for frontier AI models measuring the ARC-AGI public task set." />
+	<meta property="og:url" content="https://arcprize.org/blog/introducing-arc-agi-public-leaderboard" />
+	<meta property="og:site_name" content="ARC Prize" />
+	<meta property="og:image" content="https://arcprize.org/media/images/arc-agi-pub-og.jpg" />
+	<meta name="twitter:site" content="@ARCprize" />
+	<meta name="twitter:card" content="summary" />
+	<meta property="twitter:title" content="Introducing the ARC-AGI Public Leaderboard" />
+	<meta property="twitter:description" content="A new leaderboard for frontier AI models measuring the ARC-AGI public task set." />
+	<meta property="twitter:image" content="https://arcprize.org/media/images/arc-agi-pub-og.jpg" />
+	<meta property="og:type" content="article" />
+    <link rel="icon" type="image/x-icon" href="/media/images/favicon.png">
+    <link rel="stylesheet" href="/media/css/style.css?v=3">
+    
+    <script src="/media/js/script.js"></script>
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVYLYJJF4D"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-KVYLYJJF4D');
+    </script>
+    
+</head>
+
+<body>
+    
+    <div class="bg-grid">
+        <div class="bg-grid-lines"></div>
+    </div>
+    <div class="bg-grid-mask"></div>
+    
+    <header>
+    <div>
+        <a href="/" class="logo-link">
+            <div class="logo"></div>
+        </a>
+        <div class="tagline gradient-text">AGI remains unsolved.<br />New ideas still needed.</div>
+    </div>
+    <div class="mobile-menu">
+        <input class="mm-btn" type="checkbox" id="mm-btn" name="mm-btn">
+        <label class="mm-icon" for="mm-btn">
+            <span class="navicon" aria-label="menu 'icon'">
+        </label>
+        <div class="mm-overlay">
+            <nav class="menu-container">
+    <div class="menu-column">
+        <h4>Foundation</h4>
+        <ul>
+            <li><a href="/about">Mission</a></li>
+            <li><a href="/jobs">Jobs</a></li>
+            <li><a href="/donate" class="primary">Donate</a></li>
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Benchmark</h4>
+        <ul>
+            <li><a href="/arc-agi">ARC-AGI</a></li>
+            <li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/play">Play</a></li>
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Prize</h4>
+        <ul>
+            <li><a href="/competitions">Competitions</a></li>
+            <li><a href="/guide">Guide</a></li>
+            <li><a href="#" class="modal-btn primary" data-modal-id="signup">Get Started</a></li>           
+            <!-- <li><a href="/policy">Testing</a></li>
+            <li><a href="/partners">Partners</a></li> -->
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Community</h4>
+        <ul>
+            <li><a href="/blog" class="active">Blog</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/resources">Resources</a></li>
+        </ul>
+    </div>
+</nav>
+        </div>
+    </div>
+    <nav class="menu-container">
+    <div class="menu-column">
+        <h4>Foundation</h4>
+        <ul>
+            <li><a href="/about">Mission</a></li>
+            <li><a href="/jobs">Jobs</a></li>
+            <li><a href="/donate" class="primary">Donate</a></li>
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Benchmark</h4>
+        <ul>
+            <li><a href="/arc-agi">ARC-AGI</a></li>
+            <li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/play">Play</a></li>
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Prize</h4>
+        <ul>
+            <li><a href="/competitions">Competitions</a></li>
+            <li><a href="/guide">Guide</a></li>
+            <li><a href="#" class="modal-btn primary" data-modal-id="signup">Get Started</a></li>           
+            <!-- <li><a href="/policy">Testing</a></li>
+            <li><a href="/partners">Partners</a></li> -->
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Community</h4>
+        <ul>
+            <li><a href="/blog" class="active">Blog</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/resources">Resources</a></li>
+        </ul>
+    </div>
+</nav>
+</header>
+    <div class="container">
+	<div class="item">
+		<div class="attribution">
+			<div class="author">
+				<img src="/media/images/blog-mike-knoop.jpg">
+				<div>By <a href="https://mikeknoop.com" target="_blank">Mike Knoop</a></div>
+			</div>
+			<div>Published 27 Jun 2024</div>
+		</div>
+	</div>
+</div>
+<div class="container">
+	<div class="item">
+		<div class="blog">
+			<h1 id="introducing-the-arc-agi-public-leaderboard">Introducing the ARC-AGI Public Leaderboard</h1>
+
+<p>We’re excited to officially introduce the ARC-AGI Public Leaderboard! And we’re committing $150,000 USD toward a verification fund for this new leaderboard.</p>
+
+<p><img src="/media/images/arc-agi-pub-blog.jpg" alt="ARC-AGI-Pub Leaderboard" /></p>
+
+<h2 id="beyond-the-limit">Beyond the Limit</h2>
+
+<p>The ARC Prize 2024 competition on Kaggle enforces constraints by design: no internet and limited compute.</p>
+
+<p>With no compute limits, you could solve ARC-AGI through breadth-first brute force search over a domain-specific language (DSL). It wouldn't even be that expensive if you have a datacenter available. Compute limits force researchers to reckon with efficiency, an important part of AGI. (<a href="/blog/day-1-update#limited-compute-no-internet">More on the topic of compute.</a>)</p>
+
+<p>It’s also critical that the private evaluation dataset used to score contest submissions remains private. The key tenet of ARC-AGI is that the creators of a solution cannot know what the problem will be, or they risk encoding their intelligence into the solution.</p>
+
+<p>These constraints mean that the official competition does not allow usage of the web or closed frontier models like GPT-4o, Claude 3.5 Sonnet, Gemini 1.5, or other powerful LLMs. (Note: open source models that do not require internet access, like LLama 3, are allowed.)</p>
+
+<p>However, we know that many people, ourselves included, are curious about how these models perform against the ARC-AGI benchmark.</p>
+
+<p>That’s why we’re introducing a new public leaderboard - <a href="https://arcprize.org/leaderboard#arc-agi-pub">ARC-AGI-Pub</a> - which measures performance using the ARC-AGI public evaluation dataset, lifts compute restrictions, and allows internet access.</p>
+
+<p>ARC-AGI-Pub high scores will be verified and published alongside reproducible open source code so you can quickly start experimenting with these exciting solutions.</p>
+
+<hr />
+
+<h3 id="new-high-scores">New High Scores</h3>
+
+<p>We’re kicking off the new leaderboard with a few verified scores.</p>
+
+<h4 id="1-new-approaches">1. New Approaches</h4>
+
+<p>We've added a novel approach from Ryan Greenblatt, a Redwood Research engineer, who leverages GPT-4o to generate and refine multiple Python programs, selecting the most promising solutions for submission.</p>
+
+<h4 id="2-llm-baselines">2. LLM Baselines</h4>
+
+<p>We measured the default capabilities of several leading LLMs against ARC-AGI with minimal prompt engineering: OpenAI GPT-4o, Anthropic Claude 3.5 Sonnet, and Google Gemini 1.5.</p>
+
+<h4 id="3-past-competition-approaches">3. Past Competition Approaches</h4>
+
+<p>To calibrate and validate the new semi-public evaluation set, we measured the performance of the approaches that won previous ARC-AGI competitions: icecuber 2020 and armo 2022.</p>
+
+<table class="info-table">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Score <small>(public eval)</small></th>
+      <th>Verification Score <small>(semi-private eval)</small></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/leaderboard#arc-agi-pub" target="_blank">Ryan Greenblatt</a></td>
+      <td>42%</td>
+      <td>43%</td>
+    </tr>
+    <tr>
+      <td><a href="/leaderboard#arc-agi-pub" target="_blank">icecuber 2020 [Example]</a><sup>*</sup></td>
+      <td>39%</td>
+      <td>17%</td>
+    </tr>
+    <tr>
+      <td><a href="/leaderboard#arc-agi-pub" target="_blank">Claude 3.5 [Baseline]</a></td>
+      <td>21%</td>
+      <td>14%</td>
+    </tr>
+    <tr>
+      <td><a href="/leaderboard#arc-agi-pub" target="_blank">GPT-4o [Baseline]</a></td>
+      <td>9%</td>
+      <td>5%</td>
+    </tr>
+    <tr>
+      <td><a href="/leaderboard#arc-agi-pub" target="_blank">Gemini 1.5 [Baseline]</a></td>
+      <td>8%</td>
+      <td>4.5%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><sup>*</sup> <small>This solution is an example. It does not meet the 12 hour runtime limit nor has good verification score agreement.</small></p>
+
+<p>The <a href="/leaderboard#arc-agi-pub">live public leaderboard</a> will link out to code you can use to duplicate listed solution.</p>
+
+<hr />
+
+<h3 id="leaderboards">Leaderboards</h3>
+
+<p>Going forward there will be 2 leaderboards with distinct high scores.</p>
+
+<p>1 - ARC-AGI Leaderboard</p>
+<ul>
+  <li>Progress Prize $ and Grand Prize $, no reimbursements</li>
+  <li>Measures the private evaluation set of tasks</li>
+  <li>Scores verified and hosted on Kaggle</li>
+  <li>No internet access and enforced compute limits</li>
+</ul>
+
+<p>2 - ARC-AGI-Pub Leaderboard</p>
+<ul>
+  <li>No associated prizes, verification reimbursements</li>
+  <li>Measures the public evaluation set of tasks</li>
+  <li>Scores verified and hosted on arcprize.org</li>
+  <li>Internet access allowed, no enforced compute limits, enforced cost limit</li>
+</ul>
+
+<h4 id="evaluation">Evaluation</h4>
+
+<p>Submissions to the ARC Prize 2024 competition hosted on Kaggle are, and will continue to be, measured against the private evaluation dataset.</p>
+
+<p>ARC-AGI has endured measurement against this set of tasks. We assert that the Grand Prize solution on the private evaluation set is less likely to be overfit or contaminated. It is well known that many leading LLMs have been pre-trained on GitHub data, which contains the public eval set solutions as well as example solution programs from past contests and research, which tends to result in higher scores than when measured against the private eval set.</p>
+
+<p>Despite these known issues in scoring against the public evaluation set, we still want a path for researchers to quickly get started, experiment, and show directionally what latest-generation models can do, where their limits are, and where new ideas are needed.</p>
+
+<p>If someone achieves a conceptual breakthrough using the public evaluation set, we expect high scores on ARC-AGI-Pub to rapidly roll down to the ARC-AGI leaderboard. Existence proofs are powerful!</p>
+
+<h4 id="submit-a-solution">Submit a Solution</h4>
+
+<p>We've created a new official page for ARC-AGI on our website where you can find up-to-date rules and more.</p>
+
+<p><a href="/arc-agi-pub">Learn more about submissions.</a></p>
+
+<hr />
+
+<h3 id="funding-commitment">Funding Commitment</h3>
+
+<p>We're well aware that costs can be significant to run solutions against evaluation sets. To help support those contributing to this initiative, we are committing $150,000 USD to support the new public leaderboard.</p>
+
+<p>For verified and reproduced high-score claims (submissions that exceed the current high score by at least 1%), we will reimburse participants up to $2,500 USD for API costs incurred while reproducing the solution during verification.</p>
+
+<p>The delta between the $10,000 cost limit and $2,500 reimbursement encourages participants to optimize their code (or pay more out of pocket during verification.)</p>
+
+<p><a href="/arc-agi-pub#fund">Learn more about the verification fund.</a></p>
+
+<hr />
+
+<h3 id="the-future">The Future</h3>
+
+<p>ARC-AGI data is comprised of several sets of tasks:</p>
+<ol>
+  <li>Public training set (easy)</li>
+  <li>Public evaluation set (hard)</li>
+  <li>Private evaluation set (hard)</li>
+  <li>NEW! Semi-private evaluation set (hard)</li>
+</ol>
+
+<p>It is intended that all evaluation sets are equally hard. While establishing ARC-AGI-Pub we discovered evidence this is not the case. It appears the public evaluation set is easier than the private evaluation set.</p>
+
+<p>We don’t know exactly why this is, but it could be due to:</p>
+<ul>
+  <li>The eval sets are relatively small sample size</li>
+  <li>Model contamination</li>
+  <li>Solutions overfitting on public examples</li>
+  <li>Uncalibrated difficult (the public eval set was created first)</li>
+</ul>
+
+<p>While this does not invalidate the spirit of ARC Prize (100% of all tasks are human solvable), it does muddy up comparison between sets.</p>
+
+<p>A future version of ARC-AGI will formally calibrate difficulty across evaluation sets.</p>
+
+<p>For now, we feel the best course of action is to transparently share the evidence we have gained and report scores on both leaderboards.</p>
+
+<hr />
+
+<h3 id="onward">Onward</h3>
+
+<p>Thank you to our fast-growing community for surfacing issues and opportunities around ARC Prize. We’ll continue to listen and improve in order to achieve the goals of the competition:</p>
+<ul>
+  <li>Increase the number of people working on frontier AGI research.</li>
+  <li>Popularize an objective measure of AGI progress.</li>
+  <li>Solve ARC-AGI and learn something new about the nature of intelligence.</li>
+</ul>
+
+<h4 id="get-involved">Get Involved</h4>
+
+<ul>
+  <li><a href="https://discord.gg/9b77dPAmcA" target="_blank">Join the Discord</a></li>
+  <li><a href="https://www.kaggle.com/competitions/arc-prize-2024/code?competitionId=67357&amp;searchQuery=template&amp;excludeNonAccessedDatasources=true" target="_blank">Try out a solution template</a></li>
+  <li>Spread the word about @arcprize on social media!</li>
+</ul>
+
+		</div>
+	</div>
+</div>
+    <footer>
+    <div class="container">
+        <div class="item">
+            <div class="logo-container">
+                <a href="/"><img src="/media/images/arc-prize-logo-secret.svg" class="logo"></a>
+            </div>            
+        </div>
+        <div class="item">
+            <ul>
+                <li><a href="https://arcprize.kit.com/bc80575d89" class="modal-btn" data-modal-id="newsletter"><img src="/media/images/icon-email.svg"> <span>Newsletter</span></a></li>
+                <li><a href="https://discord.gg/9b77dPAmcA" target="_blank"><img src="/media/images/icon-discord.svg"> <span>Discord</span></a></li>
+                <li><a href="https://twitter.com/arcprize" target="_blank"><img src="/media/images/icon-x.svg"> <span>Twitter</span></a></li>
+                <li><a href="https://www.youtube.com/channel/UC_rdrp-QkrZn-ce9uCE-0EA" target="_blank"><img src="/media/images/icon-youtube.svg"> <span>YouTube</span></a></li>
+                <li><a href="https://github.com/arcprize/ARC-AGI-2" target="_blank"><img src="/media/images/icon-github.svg"><span>GitHub</span></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container copyright">
+        <div class="item copyright-text">
+            <div>
+                &copy; 2025 ARC Prize, Inc. <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/donate">Donate</a> <a href="/policy">Testing Policy</a>
+            </div>
+        </div>
+        <div class="item copyright-tagline">
+            A non-profit for the public advancement of open artificial general intelligence. All rights reserved.
+        </div>
+    </div>
+</footer>
+    <div id="modal-container">
+    <div class="modal-content">
+        <div class="close">
+            <div class="navicon x"></div>
+        </div>
+        <div id="modal-dynamic"></div>
+    </div>
+</div>
+<div id="signup" class="modal">
+    <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+    <form action="https://app.convertkit.com/forms/6685080/subscriptions" class="seva-form formkit-form"
+        method="post" data-sv-form="6685080" data-uid="bc80575d89" data-format="inline" data-version="5"
+        data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://convertkit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}"
+        min-width="400 500 600 700 800">
+        <div data-style="full">
+            <div data-element="column" class="formkit-column">
+                <div class="formkit-header" data-element="header">
+                    <h3 class="ntm">ARC Prize 2026: Stay Updated</h3>
+                    <p>We're making ARC Prize even bigger in 2026. Stay tuned for updates!</p>
+                </div>
+                <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+                <div data-element="fields" class="seva-fields formkit-fields">
+                    <div class="formkit-field"><input class="formkit-input" name="email_address"
+                            aria-label="Email Address" placeholder="Email Address" required="" type="email"></div>
+                    <button data-element="submit" class="formkit-submit formkit-submit bg-magenta"
+                        style="padding:10px 30px;">
+                        <div class="formkit-spinner">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div><span>Sign Up</span>
+                    </button>
+                </div>
+                <div class="formkit-disclaimer" data-element="disclaimer">
+                    <small>No spam. You can unsubscribe at anytime.</small>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div id="newsletter" class="modal">
+    <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+    <form action="https://app.convertkit.com/forms/6685080/subscriptions" class="seva-form formkit-form"
+        method="post" data-sv-form="6685080" data-uid="bc80575d89" data-format="inline" data-version="5"
+        data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://convertkit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}"
+        min-width="400 500 600 700 800">
+        <div data-style="full">
+            <div data-element="column" class="formkit-column">
+                <div class="formkit-header" data-element="header">
+                    <h3 class="ntm">ARC Prize : Newsletter</h3>
+                    <p>Subscribe to get started and receive official contest updates and news.</p>
+                </div>
+                <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+                <div data-element="fields" class="seva-fields formkit-fields">
+                    <div class="formkit-field"><input class="formkit-input" name="email_address"
+                            aria-label="Email Address" placeholder="Email Address" required="" type="email"></div>
+                    <button data-element="submit" class="formkit-submit formkit-submit bg-magenta"
+                        style="padding:10px 30px;">
+                        <div class="formkit-spinner">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div><span>Subscribe</span>
+                    </button>
+                </div>
+                <div class="formkit-disclaimer" data-element="disclaimer">
+                    <small>No spam. You can unsubscribe at anytime.</small>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+    
+    <a href="#" id="bg-animation">Toggle Animation</a>
+    
+</body>
+
+</html>

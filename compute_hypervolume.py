@@ -9,12 +9,33 @@ For 2D (score vs cost), this is the area under/left of the Pareto frontier.
 """
 
 from datetime import date
+from dataclasses import dataclass
+from typing import Optional
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.colors import to_rgba
 
-from historical_arc_results import HISTORICAL_RESULTS
+from historical_arc_results import HISTORICAL_RESULTS, ARCResult
+from plot_full_history import get_combined_data
+
+
+def get_all_results(dataset: str = "v1_Semi_Private") -> list[ARCResult]:
+    """Get combined historical + official leaderboard results as ARCResult objects"""
+    combined = get_combined_data(dataset)
+    results = []
+    for d in combined:
+        results.append(ARCResult(
+            name=d["name"],
+            score=d["score"],
+            cost_per_task=d["cost"],
+            date=d["date"],
+            dataset=dataset,
+            model_used=d.get("model", "Unknown"),
+            source=d["source"],
+            notes=None
+        ))
+    return results
 
 
 def compute_2d_hypervolume(points: list[tuple[float, float]], ref_point: tuple[float, float]) -> float:
@@ -88,8 +109,8 @@ def compute_2d_hypervolume(points: list[tuple[float, float]], ref_point: tuple[f
 def analyze_hypervolume_evolution(dataset: str = "v1_Semi_Private"):
     """Compute hypervolume for different time periods"""
 
-    # Filter to dataset
-    results = [r for r in HISTORICAL_RESULTS if r.dataset == dataset]
+    # Get combined historical + official leaderboard data
+    results = get_all_results(dataset)
 
     # Reference point (worst case): highest cost, lowest score
     ref_cost = 10000  # $10k per task
@@ -164,7 +185,7 @@ def compute_frontier_velocity():
     print("FRONTIER VELOCITY (Cost reduction at fixed score levels)")
     print("=" * 70)
 
-    results = [r for r in HISTORICAL_RESULTS if r.dataset == "v1_Semi_Private"]
+    results = get_all_results("v1_Semi_Private")
 
     # For each score bracket, find cheapest solution over time
     brackets = [
@@ -218,7 +239,7 @@ def plot_hypervolume_visualization(dataset: str = "v1_Semi_Private", output_file
     """
     Create a multi-panel visualization of hypervolume evolution.
     """
-    results = [r for r in HISTORICAL_RESULTS if r.dataset == dataset]
+    results = get_all_results(dataset)
 
     ref_cost = 10000
     ref_score = 0
@@ -403,22 +424,27 @@ def plot_hypervolume_visualization(dataset: str = "v1_Semi_Private", output_file
 def plot_animated_frontier(dataset: str = "v1_Semi_Private", output_file: str = None):
     """
     Create a single plot showing all frontiers overlaid with the hypervolume shaded.
+    Shows both v1_Semi_Private (circles) and v1_Private_Eval (triangles).
     """
-    results = [r for r in HISTORICAL_RESULTS if r.dataset == dataset]
+    # Get both Semi_Private and Private_Eval results
+    results_semi = get_all_results("v1_Semi_Private")
+    results_private = get_all_results("v1_Private_Eval")
+    all_results = results_semi + results_private
 
     fig, ax = plt.subplots(figsize=(12, 8))
 
     periods = [
-        ("2020-2023", date(2020, 1, 1), date(2024, 1, 1), "#9CA3AF", 0.3),
-        ("Early 2024", date(2024, 1, 1), date(2024, 7, 1), "#F59E0B", 0.4),
-        ("Late 2024", date(2024, 7, 1), date(2025, 1, 1), "#EF4444", 0.5),
-        ("2025", date(2025, 1, 1), date(2026, 1, 1), "#10B981", 0.7),
+        ("< Mid 2024", date(2020, 1, 1), date(2024, 7, 1), "#F59E0B", 0.4),  # Yellow-orange
+        ("Late 2024", date(2024, 7, 1), date(2025, 1, 1), "#EF4444", 0.5),   # Red
+        ("2025", date(2025, 1, 1), date(2026, 1, 1), "#10B981", 0.7),        # Green
     ]
 
     ref_cost = 10000
 
-    for name, start, end, color, alpha in periods:
-        cumulative = [r for r in results if r.date < end]
+    # Compute Pareto frontiers using all data combined
+    # Draw in REVERSE order so older periods show through where frontiers overlap
+    for name, start, end, color, alpha in reversed(periods):
+        cumulative = [r for r in all_results if r.date < end]
         if not cumulative:
             continue
 
@@ -435,18 +461,58 @@ def plot_animated_frontier(dataset: str = "v1_Semi_Private", output_file: str = 
             # Fill area
             fill_x = [0.01] + pareto_x
             fill_y = [pareto[0][1]] + pareto_y
-            ax.fill_between(fill_x, fill_y, step='post', color=color, alpha=alpha * 0.3)
+            ax.fill_between(fill_x, fill_y, step='post', color=color, alpha=alpha * 0.4)
 
-    # Plot all points
-    for r in results:
-        ax.scatter(r.cost_per_task, r.score, c='black', s=30, alpha=0.6, zorder=5)
+    # Plot all points colored by their period
+    def get_period_color(result_date):
+        for name, start, end, color, alpha in periods:
+            if start <= result_date < end:
+                return color
+        return "#9CA3AF"  # Default gray for anything outside defined periods
 
-    # Label key points
-    key_points = ["Ryan Greenblatt", "o3-preview (high", "o3-preview (low",
-                  "Product-of-Experts", "Jeremy Berman (Sept", "Human Panel"]
-    for r in results:
-        if any(kp in r.name for kp in key_points):
-            ax.annotate(r.name[:18], (r.cost_per_task, r.score),
+    # Plot Semi_Private as circles
+    for r in results_semi:
+        color = get_period_color(r.date)
+        ax.scatter(r.cost_per_task, r.score, c=color, s=50, alpha=0.8, zorder=5,
+                   edgecolors='white', linewidth=0.5, marker='o')
+
+    # Plot Private_Eval as squares
+    for r in results_private:
+        color = get_period_color(r.date)
+        ax.scatter(r.cost_per_task, r.score, c=color, s=60, alpha=0.8, zorder=5,
+                   edgecolors='white', linewidth=0.5, marker='s')
+
+    # Label key points with clean short names
+    label_map = {
+        # Historical (Private_Eval)
+        "Icecuber (Kaggle 2020)": "Icecuber",
+        "2020 Ensemble (all teams)": "2020 Ensemble",
+        "2021 Record": "2021 Record",
+        "Michael Hodel (post-ARCathon)": "Hodel",
+        "MindsAI 2023 (end of year)": "MindsAI '23",
+        "ARChitects (Kaggle 1st)": "ARChitects",
+        "MindsAI 2024": "MindsAI '24",
+        # Semi_Private
+        "Ryan Greenblatt": "Greenblatt",
+        "o3-preview (high compute)": "o3 high",
+        "o3-preview (low compute)": "o3 low",
+        "Jeremy Berman (Sept 2025)": "Berman Sep '25",
+        "Jeremy Berman (Dec 2024)": "Berman Dec '24",
+        "jeremy_sept_2025": "Berman Sep '25",
+        "gpt-5-2-2025-12-11-thinking-xhigh": "GPT-5.2 xhigh",
+        "gpt-5-2-2025-12-11-thinking-high": "GPT-5.2 high",
+        "grok-4-fast-reasoning": "Grok-4 fast",
+        "gemini-3-deep-think-preview": "Gemini-3 deep",
+        "opus-4-5-thinking-64k": "Opus 4.5 64k",
+        "ARChitects": "ARChitects",
+        "Akyürek et al. (MIT TTT)": "MIT TTT",
+    }
+    key_names = set(label_map.keys())
+
+    for r in all_results:
+        if r.name in key_names:
+            label = label_map[r.name]
+            ax.annotate(label, (r.cost_per_task, r.score),
                        fontsize=8, xytext=(5, 5), textcoords='offset points')
 
     ax.set_xscale('log')
@@ -457,7 +523,16 @@ def plot_animated_frontier(dataset: str = "v1_Semi_Private", output_file: str = 
     ax.set_title('Pareto Frontier Evolution: The Expanding Hypervolume\n'
                 '(Shaded area = hypervolume dominated by frontier at each period)',
                 fontsize=13, fontweight='bold')
-    ax.legend(loc='lower right', fontsize=10)
+
+    # Add marker legend
+    from matplotlib.lines import Line2D
+    legend_elements = [
+        Line2D([0], [0], marker='o', color='w', markerfacecolor='gray', markersize=8, label='Semi-Private'),
+        Line2D([0], [0], marker='s', color='w', markerfacecolor='gray', markersize=8, label='Private (Kaggle)'),
+    ]
+    leg1 = ax.legend(handles=legend_elements, loc='upper left', fontsize=9, title='Dataset')
+    ax.add_artist(leg1)
+    ax.legend(loc='lower right', fontsize=10, title='Period')
     ax.grid(True, alpha=0.3)
 
     # Add arrow showing direction of progress

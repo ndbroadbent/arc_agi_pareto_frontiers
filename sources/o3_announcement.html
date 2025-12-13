@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>OpenAI o3 Breakthrough High Score on ARC-AGI-Pub</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="OpenAI o3 scores 75.7% on ARC-AGI public leaderboard." />
+	<meta property="og:title" content="OpenAI o3 Breakthrough High Score on ARC-AGI-Pub" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="article" />
+	<meta property="og:description" content="OpenAI o3 scores 75.7% on ARC-AGI public leaderboard." />
+	<meta property="og:url" content="https://arcprize.org/blog/oai-o3-pub-breakthrough" />
+	<meta property="og:site_name" content="ARC Prize" />
+	<meta property="og:image" content="https://arcprize.org/media/images/og-image-default.jpg" />
+	<meta name="twitter:site" content="@ARCprize" />
+	<meta name="twitter:card" content="summary" />
+	<meta property="twitter:title" content="OpenAI o3 Breakthrough High Score on ARC-AGI-Pub" />
+	<meta property="twitter:description" content="OpenAI o3 scores 75.7% on ARC-AGI public leaderboard." />
+	<meta property="twitter:image" content="https://arcprize.org/media/images/og-image-default.jpg" />
+	<meta property="og:type" content="article" />
+    <link rel="icon" type="image/x-icon" href="/media/images/favicon.png">
+    <link rel="stylesheet" href="/media/css/style.css?v=3">
+    
+    <script src="/media/js/script.js"></script>
+    
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KVYLYJJF4D"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-KVYLYJJF4D');
+    </script>
+    
+</head>
+
+<body>
+    
+    <div class="bg-grid">
+        <div class="bg-grid-lines"></div>
+    </div>
+    <div class="bg-grid-mask"></div>
+    
+    <header>
+    <div>
+        <a href="/" class="logo-link">
+            <div class="logo"></div>
+        </a>
+        <div class="tagline gradient-text">AGI remains unsolved.<br />New ideas still needed.</div>
+    </div>
+    <div class="mobile-menu">
+        <input class="mm-btn" type="checkbox" id="mm-btn" name="mm-btn">
+        <label class="mm-icon" for="mm-btn">
+            <span class="navicon" aria-label="menu 'icon'">
+        </label>
+        <div class="mm-overlay">
+            <nav class="menu-container">
+    <div class="menu-column">
+        <h4>Foundation</h4>
+        <ul>
+            <li><a href="/about">Mission</a></li>
+            <li><a href="/jobs">Jobs</a></li>
+            <li><a href="/donate" class="primary">Donate</a></li>
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Benchmark</h4>
+        <ul>
+            <li><a href="/arc-agi">ARC-AGI</a></li>
+            <li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/play">Play</a></li>
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Prize</h4>
+        <ul>
+            <li><a href="/competitions">Competitions</a></li>
+            <li><a href="/guide">Guide</a></li>
+            <li><a href="#" class="modal-btn primary" data-modal-id="signup">Get Started</a></li>           
+            <!-- <li><a href="/policy">Testing</a></li>
+            <li><a href="/partners">Partners</a></li> -->
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Community</h4>
+        <ul>
+            <li><a href="/blog" class="active">Blog</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/resources">Resources</a></li>
+        </ul>
+    </div>
+</nav>
+        </div>
+    </div>
+    <nav class="menu-container">
+    <div class="menu-column">
+        <h4>Foundation</h4>
+        <ul>
+            <li><a href="/about">Mission</a></li>
+            <li><a href="/jobs">Jobs</a></li>
+            <li><a href="/donate" class="primary">Donate</a></li>
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Benchmark</h4>
+        <ul>
+            <li><a href="/arc-agi">ARC-AGI</a></li>
+            <li><a href="/leaderboard">Leaderboard</a></li>
+            <li><a href="/play">Play</a></li>
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Prize</h4>
+        <ul>
+            <li><a href="/competitions">Competitions</a></li>
+            <li><a href="/guide">Guide</a></li>
+            <li><a href="#" class="modal-btn primary" data-modal-id="signup">Get Started</a></li>           
+            <!-- <li><a href="/policy">Testing</a></li>
+            <li><a href="/partners">Partners</a></li> -->
+        </ul>
+    </div>
+
+    <div class="menu-column">
+        <h4>Community</h4>
+        <ul>
+            <li><a href="/blog" class="active">Blog</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/resources">Resources</a></li>
+        </ul>
+    </div>
+</nav>
+</header>
+    <div class="container">
+	<div class="item">
+		<div class="attribution">
+			<div class="author">
+				<img src="/media/images/blog-françois-chollet.jpg">
+				<div>By <a href="https://fchollet.com/" target="_blank">François Chollet</a></div>
+			</div>
+			<div>Published 20 Dec 2024</div>
+		</div>
+	</div>
+</div>
+<div class="container">
+	<div class="item">
+		<div class="blog">
+			<h1 id="openai-o3-breakthrough-high-score-on-arc-agi-pub">OpenAI o3 Breakthrough High Score on ARC-AGI-Pub</h1>
+
+<div class="container" style="margin:32px 0;">
+  <div class="item bg-rainbow center" style="padding: 16px;">
+      <p>OpenAI has released a new version of o3. <a href="/blog/analyzing-o3-with-arc-agi" target="_blank">Read our analysis</a> to learn how it differs from the preview below.</p>
+  </div>
+</div>
+
+<p style="font-size: 13px;">Updated (April 16, 2025): OpenAI has <a href="https://openai.com/index/o3-o4-mini-system-card/">officially released o3</a>. OpenAI has confirmed that this version is not the same as the one we tested in this original post. See <a href="https://x.com/arcprize/status/1912567067024453926">more information</a> on this. We will publish updated results for released o3 shortly.</p>
+
+<p>OpenAI's new o3 system - trained on the ARC-AGI-1 Public Training set - has scored a breakthrough <strong>75.7%</strong> on the Semi-Private Evaluation set at our stated public leaderboard $10k compute limit. A high-compute (172x) o3 configuration scored <strong>87.5%</strong>.</p>
+
+<p><img src="/media/images/blog/o-series-performance.jpg" alt="o Series Performance" /></p>
+
+<p>This is a surprising and important step-function increase in AI capabilities, showing novel task adaptation ability never seen before in the GPT-family models. For context, ARC-AGI-1 took 4 years to go from 0% with GPT-3 in 2020 to 5% in 2024 with GPT-4o. All intuition about AI capabilities will need to get updated for o3.</p>
+
+<p>The mission of ARC Prize goes beyond our first benchmark: to be a North Star towards AGI. And we're excited to be working with the OpenAI team and others next year to continue to design next-gen, enduring AGI benchmarks.</p>
+
+<p>ARC-AGI-2 (same format - verified easy for humans, harder for AI) will launch alongside ARC Prize 2025. We're committed to running the Grand Prize competition until a high-efficiency, open-source solution scoring 85% is created.</p>
+
+<p>Read on for the full testing report.</p>
+
+<hr />
+
+<h2 id="openai-o3-arc-agi-results">OpenAI o3 ARC-AGI Results</h2>
+
+<blockquote>
+  <p>Update 12/20/2024: ARC Prize presented o3's performance results in person with OpenAI's Sam Altman (CEO) and Mark Chen (SVP Research) during the final "12 Days of OpenAI" event. Watch the recording <a href="https://www.youtube.com/watch?v=SKBG1sqdyIU&amp;t=302s" target="_blank">here</a>.</p>
+</blockquote>
+
+<p>We tested o3 against two ARC-AGI datasets:</p>
+
+<ul>
+  <li><strong>Semi-Private Eval</strong>: 100 private tasks used to assess overfitting</li>
+  <li><strong>Public Eval</strong>: 400 public tasks</li>
+</ul>
+
+<p>At OpenAI's direction, we tested at two levels of compute with variable sample sizes: 6 (high-efficiency) and 1024 (low-efficiency, 172x compute).</p>
+
+<p>Here are the results.</p>
+
+<div style="width: 100%;overflow: auto;margin: 20px 0;">
+    <table class="info-table" style="width: max-content;margin:0;">
+    <thead>
+        <tr>
+        <th>Set</th>
+        <th>Tasks</th>
+        <th>Efficiency</th>
+        <th>Score</th>
+        <th>Retail Cost*</th>
+        <th>Samples</th>
+        <th>Tokens</th>
+        <th>Cost/Task*</th>
+        <th>Time/Task (mins)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <td>Semi-Private</td>
+        <td>100</td>
+        <td>High</td>
+        <td>75.7%</td>
+        <td>$2,680</td>
+        <td>6</td>
+        <td>33.5M</td>
+        <td>$26</td>
+        <td>1.3</td>
+        </tr>
+        <tr>
+        <td>Semi-Private</td>
+        <td>100</td>
+        <td>Low</td>
+        <td>87.5%</td>
+        <td>$456,000</td>
+        <td>1024</td>
+        <td>5.7B</td>
+        <td>$4,560</td>
+        <td>13.8</td>
+        </tr>
+        <tr>
+        <td>Public</td>
+        <td>400</td>
+        <td>High</td>
+        <td>82.8%</td>
+        <td>$66,772</td>
+        <td>6</td>
+        <td>111M</td>
+        <td>$167</td>
+        <td>N/A</td>
+        </tr>
+        <tr>
+        <td>Public</td>
+        <td>400</td>
+        <td>Low</td>
+        <td>91.5%</td>
+        <td>$760,000</td>
+        <td>1024</td>
+        <td>9.5B</td>
+        <td>$1,900</td>
+        <td>N/A</td>
+        </tr>
+    </tbody>
+    </table>
+</div>
+
+<p style="font-size: 13px;">* Note 3/24/2025: o3 pricing costs have been updated to use o1-pro pricing. We will update again once official o3 pricing is publicly available. The amount of compute was roughly 172x the low-compute configuration.</p>
+<p style="font-size: 13px;">* Note 12/10/2025: o3 pricing costs have been updated to use o3-pro pricing of $80/M/Tokens.</p>
+<p style="font-size: 13px;">Note on "tuned": OpenAI shared they trained the o3 we tested on 75% of the Public Training set. They have not shared more details. We have not yet tested the ARC-untrained model to understand how much of the performance is due to ARC-AGI data.</p>
+
+<p>Due to variable inference budget, efficiency (e.g., compute cost) is now a required metric when reporting performance. We've documented both the total costs and the cost per task as an initial proxy for efficiency. As an industry, we'll need to figure out <a href="https://x.com/mikeknoop/status/1868760635716386864" target="_blank">what metric best tracks efficiency</a>, but directionally, cost is a solid starting point.</p>
+
+<p>The high-efficiency score of 75.7% is within the budget rules of ARC-AGI-Pub (costs &lt;$10k) and therefore qualifies as 1st place on the public leaderboard!</p>
+
+<p>The low-efficiency score of 87.5% is quite expensive, but still shows that performance on novel tasks does improve with increased compute (at least up to this level.)</p>
+
+<p>Despite the significant cost per task, these numbers aren't just the result of applying brute force compute to the benchmark. OpenAI's new o3 model represents a significant leap forward in AI's ability to adapt to novel tasks. This is not merely incremental improvement, but a genuine breakthrough, marking a qualitative shift in AI capabilities compared to the prior limitations of LLMs. o3 is a system capable of adapting to tasks it has never encountered before, arguably approaching human-level performance in the ARC-AGI domain.</p>
+
+<p>Of course, such generality comes at a steep cost, and wouldn't quite be economical yet: you could pay a human to solve ARC-AGI tasks for roughly $5 per task (we know, we did that), while consuming mere cents in energy. Meanwhile o3-preview requires $27 per task in the low-compute mode. But cost-performance will likely improve quite dramatically over the next few months and years, so you should plan for these capabilities to become competitive with human work within a fairly short timeline.</p>
+
+<p>o3's improvement over the GPT series proves that architecture is everything. You couldn't throw more compute at GPT-4 and get these results. Simply scaling up the things we were doing from 2019 to 2023 – take the same architecture, train a bigger version on more data – is not enough. Further progress is about new ideas.</p>
+
+<hr />
+
+<h3 id="so-is-it-agi">So is it AGI?</h3>
+
+<p>ARC-AGI serves as a critical benchmark for detecting such breakthroughs, highlighting generalization power in a way that saturated or less demanding benchmarks cannot. However, it is important to note that ARC-AGI is not an acid test for AGI – as we've repeated dozens of times this year. It's a research tool designed to focus attention on the most challenging unsolved problems in AI, a role it has fulfilled well over the past five years.</p>
+
+<p>Passing ARC-AGI does not equate to achieving AGI, and, as a matter of fact, I don't think o3 is AGI yet. o3 still fails on some very easy tasks, indicating fundamental differences with human intelligence.</p>
+
+<p>Furthermore, early data points suggest that the upcoming ARC-AGI-2 benchmark will still pose a significant challenge to o3, potentially reducing its score to under 30% even at high compute (while a smart human would still be able to score over 95% with no training). This demonstrates the continued possibility of creating challenging, unsaturated benchmarks without having to rely on expert domain knowledge. You'll know AGI is here when the exercise of creating tasks that are easy for regular humans but hard for AI becomes simply impossible.</p>
+
+<h3 style="margin-top:40px;" id="whats-different-about-o3-compared-to-older-models">What's different about o3 compared to older models?</h3>
+
+<p>Why does o3 score so much higher than o1? And why did o1 score so much higher than GPT-4o in the first place? I think this series of results provides invaluable data points for the ongoing pursuit of AGI.</p>
+
+<p>My mental model for LLMs is that they work as <a href="https://fchollet.substack.com/p/how-i-think-about-llm-prompt-engineering" target="_blank">a repository of vector programs</a>. When prompted, they will fetch the program that your prompt maps to and "execute" it on the input at hand. LLMs are a way to store and operationalize millions of useful mini-programs via passive exposure to human-generated content.</p>
+
+<p>This "memorize, fetch, apply" paradigm can achieve arbitrary levels of skills at arbitrary tasks given appropriate training data, but it cannot adapt to novelty or pick up new skills on the fly (which is to say that there is no fluid intelligence at play here.) This has been exemplified by the low performance of LLMs on ARC-AGI, the only benchmark specifically designed to measure adaptability to novelty – GPT-3 scored 0, GPT-4 scored near 0, GPT-4o got to 5%. Scaling up these models to the limits of what's possible wasn't getting ARC-AGI numbers anywhere near what basic brute enumeration could achieve years ago (up to 50%).</p>
+
+<p>To adapt to novelty, you need two things. First, you need knowledge – a set of reusable functions or programs to draw upon. LLMs have more than enough of that. Second, you need the ability to recombine these functions into a brand new program when facing a new task – a program that models the task at hand. Program synthesis. LLMs have long lacked this feature. The o series of models fixes that.</p>
+
+<p>For now, we can only speculate about the exact specifics of how o3 works. But o3's core mechanism appears to be natural language program search and execution within token space – at test time, the model searches over the space of possible Chains of Thought (CoTs) describing the steps required to solve the task, in a fashion perhaps not too dissimilar to AlphaZero-style Monte-Carlo tree search. In the case of o3, the search is presumably guided by some kind of evaluator model. To note, Demis Hassabis hinted back in <a href="https://www.wired.com/story/google-deepmind-demis-hassabis-chatgpt/" target="_blank">a June 2023 interview</a> that DeepMind had been researching this very idea – this line of work has been a long time coming.</p>
+
+<p>So while single-generation LLMs struggle with novelty, o3 overcomes this by generating and executing its own programs, where the program itself (the CoT) becomes the artifact of knowledge recombination. Although this is not the only viable approach to test-time knowledge recombination (you could also do test-time training, or search in latent space), it represents the current state-of-the-art as per these new ARC-AGI numbers.</p>
+
+<p>Effectively, o3 represents a form of <em>deep learning-guided program search</em>. The model does test-time search over a space of "programs" (in this case, natural language programs – the space of CoTs that describe the steps to solve the task at hand), guided by a deep learning prior (the base LLM). The reason why solving a single ARC-AGI task can end up taking up tens of millions of tokens and cost thousands of dollars is because this search process has to explore an enormous number of paths through program space – including backtracking.</p>
+
+<p>There are however two significant differences between what's happening here and what I meant when I previously described "deep learning-guided program search" as the best path to get to AGI. Crucially, the programs generated by o3 are <em>natural language instructions</em> (to be "executed" by a LLM) rather than <em>executable symbolic programs</em>. This means two things. First, that they cannot make contact with reality via execution and direct evaluation on the task – instead, they must be evaluated for fitness via another model, and the evaluation, lacking such grounding, might go wrong when operating out of distribution. Second, the system cannot autonomously acquire the ability to generate and evaluate these programs (the way a system like AlphaZero can learn to play a board game on its own.) Instead, it is reliant on expert-labeled, human-generated CoT data.</p>
+
+<p>It's not yet clear what the exact limitations of the new system are and how far it might scale. We'll need further testing to find out. Regardless, the current performance represents a remarkable achievement, and a clear confirmation that intuition-guided test-time search over program space is a powerful paradigm to build AI systems that can adapt to arbitrary tasks.</p>
+
+<h3 style="margin-top:40px;" id="what-comes-next">What comes next?</h3>
+
+<p>First of all, open-source replication of o3, facilitated by the ARC Prize competition in 2025, will be crucial to move the research community forward. A thorough analysis of o3's strengths and limitations is necessary to understand its scaling behavior, the nature of its potential bottlenecks, and anticipate what abilities further developments might unlock.</p>
+
+<p>Moreover, ARC-AGI-1 is now saturating – besides o3's new score, the fact is that a large ensemble of low-compute Kaggle solutions can now score 81% on the private eval.</p>
+
+<p>We're going to be raising the bar with a new version – ARC-AGI-2 - which has been in the works since 2022. It promises a major reset of the state-of-the-art. We want it to push the boundaries of AGI research with hard, high-signal evals that highlight current AI limitations.</p>
+
+<p>Our early ARC-AGI-2 testing suggests it will be useful and extremely challenging, even for o3. And, of course, ARC Prize's objective is to produce a <em>high-efficiency</em> and <em>open-source</em> solution in order to win the Grand Prize. We currently intend to launch ARC-AGI-2 alongside ARC Prize 2025 (estimated launch: late Q1).</p>
+
+<p>Going forward, the ARC Prize Foundation will continue to create new benchmarks to focus the attention of researchers on the hardest unsolved problems on the way to AGI. We've started work on a third-generation benchmark which departs completely from the 2019 ARC-AGI format and incorporates some exciting new ideas.</p>
+
+<hr />
+
+<h2 id="get-involved-open-source-analysis">Get Involved: Open-Source Analysis</h2>
+
+<p>Today, we're also releasing data (results, attempts, and prompt) from our high-compute o3 testing and would like your help to analyze the results.</p>
+
+<p>In particular, we are very curious about the ~9% set of Public Eval tasks o3 was unable to solve, even with lots of compute, yet are straightforward for humans.</p>
+
+<p>Suggested analysis:</p>
+
+<ul>
+  <li>What are the characteristics of the tasks that o3 solves? does not solve?</li>
+  <li>How would you quantify the attributes of tasks that o3 does not solve? Go beyond descriptive statistics (grid size, color count, etc).</li>
+  <li>Are you able to assign a "difficulty score" to tasks? Is this correlated with o3's performance?</li>
+  <li>If you were to make new tasks, what attributes would you target to make them easier or harder for o3?</li>
+</ul>
+
+<p>We invite the community to help us assess the characteristics of both solved and unsolved tasks.</p>
+
+<p>To get your ideas flowing, here are 3 examples of tasks unsolved by high-compute o3.</p>
+
+<figure>
+  <img src="/media/images/blog/arc-agi-task-c6e1b8da.png" alt="ARC-AGI Task Id: c6e1b8da" />
+  <figcaption style="margin-top: -25px;">ARC-AGI Task ID: c6e1b8da</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/images/blog/arc-agi-task-0d87d2a6.png" alt="ARC-AGI Task Id: 0d87d2a6" />
+  <figcaption style="margin-top: -25px;">ARC-AGI Task ID: 0d87d2a6</figcaption>
+</figure>
+
+<figure>
+  <img src="/media/images/blog/arc-agi-task-b457fec5.png" alt="ARC-AGI Task Id: b457fec5" />
+  <figcaption style="margin-top: -25px;">ARC-AGI Task ID: b457fec5</figcaption>
+</figure>
+
+<p><a href="https://github.com/arcprizeorg/model_baseline/tree/main/results" target="_blank">See our full set of o3 testing data.</a></p>
+
+<p><a href="https://github.com/arcprizeorg/model_baseline/blob/main/prompt_example_o3.md" target="_blank">Here's the prompt that was used in testing.</a></p>
+
+<p>We've also created a new channel in our Discord named <code class="language-plaintext highlighter-rouge">oai-analysis</code> and we'd love to hear your analysis and insights there. Or tag us on X/Twitter <a href="https://x.com/arcprize" target="_blank">@arcprize</a>.</p>
+
+<hr />
+
+<h2 id="conclusions">Conclusions</h2>
+
+<p>To sum up – o3 represents a significant leap forward. Its performance on ARC-AGI highlights a genuine breakthrough in adaptability and generalization, in a way that no other benchmark could have made as explicit.</p>
+
+<p>o3 fixes the fundamental limitation of the LLM paradigm – the inability to recombine knowledge at test time – and it does so via a form of LLM-guided natural language program search. This is not just incremental progress; it is new territory, and it demands serious scientific attention.</p>
+
+<p><span class="caret"></span> <a href="#" class="modal-btn" data-modal-id="newsletter">Sign up to get updates</a></p>
+
+		</div>
+	</div>
+</div>
+    <footer>
+    <div class="container">
+        <div class="item">
+            <div class="logo-container">
+                <a href="/"><img src="/media/images/arc-prize-logo-secret.svg" class="logo"></a>
+            </div>            
+        </div>
+        <div class="item">
+            <ul>
+                <li><a href="https://arcprize.kit.com/bc80575d89" class="modal-btn" data-modal-id="newsletter"><img src="/media/images/icon-email.svg"> <span>Newsletter</span></a></li>
+                <li><a href="https://discord.gg/9b77dPAmcA" target="_blank"><img src="/media/images/icon-discord.svg"> <span>Discord</span></a></li>
+                <li><a href="https://twitter.com/arcprize" target="_blank"><img src="/media/images/icon-x.svg"> <span>Twitter</span></a></li>
+                <li><a href="https://www.youtube.com/channel/UC_rdrp-QkrZn-ce9uCE-0EA" target="_blank"><img src="/media/images/icon-youtube.svg"> <span>YouTube</span></a></li>
+                <li><a href="https://github.com/arcprize/ARC-AGI-2" target="_blank"><img src="/media/images/icon-github.svg"><span>GitHub</span></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container copyright">
+        <div class="item copyright-text">
+            <div>
+                &copy; 2025 ARC Prize, Inc. <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/donate">Donate</a> <a href="/policy">Testing Policy</a>
+            </div>
+        </div>
+        <div class="item copyright-tagline">
+            A non-profit for the public advancement of open artificial general intelligence. All rights reserved.
+        </div>
+    </div>
+</footer>
+    <div id="modal-container">
+    <div class="modal-content">
+        <div class="close">
+            <div class="navicon x"></div>
+        </div>
+        <div id="modal-dynamic"></div>
+    </div>
+</div>
+<div id="signup" class="modal">
+    <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+    <form action="https://app.convertkit.com/forms/6685080/subscriptions" class="seva-form formkit-form"
+        method="post" data-sv-form="6685080" data-uid="bc80575d89" data-format="inline" data-version="5"
+        data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://convertkit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}"
+        min-width="400 500 600 700 800">
+        <div data-style="full">
+            <div data-element="column" class="formkit-column">
+                <div class="formkit-header" data-element="header">
+                    <h3 class="ntm">ARC Prize 2026: Stay Updated</h3>
+                    <p>We're making ARC Prize even bigger in 2026. Stay tuned for updates!</p>
+                </div>
+                <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+                <div data-element="fields" class="seva-fields formkit-fields">
+                    <div class="formkit-field"><input class="formkit-input" name="email_address"
+                            aria-label="Email Address" placeholder="Email Address" required="" type="email"></div>
+                    <button data-element="submit" class="formkit-submit formkit-submit bg-magenta"
+                        style="padding:10px 30px;">
+                        <div class="formkit-spinner">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div><span>Sign Up</span>
+                    </button>
+                </div>
+                <div class="formkit-disclaimer" data-element="disclaimer">
+                    <small>No spam. You can unsubscribe at anytime.</small>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div id="newsletter" class="modal">
+    <script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+    <form action="https://app.convertkit.com/forms/6685080/subscriptions" class="seva-form formkit-form"
+        method="post" data-sv-form="6685080" data-uid="bc80575d89" data-format="inline" data-version="5"
+        data-options="{&quot;settings&quot;:{&quot;after_subscribe&quot;:{&quot;action&quot;:&quot;message&quot;,&quot;success_message&quot;:&quot;Success! Now check your email to confirm your subscription.&quot;,&quot;redirect_url&quot;:&quot;&quot;},&quot;analytics&quot;:{&quot;google&quot;:null,&quot;fathom&quot;:null,&quot;facebook&quot;:null,&quot;segment&quot;:null,&quot;pinterest&quot;:null,&quot;sparkloop&quot;:null,&quot;googletagmanager&quot;:null},&quot;modal&quot;:{&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;powered_by&quot;:{&quot;show&quot;:false,&quot;url&quot;:&quot;https://convertkit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic&quot;},&quot;recaptcha&quot;:{&quot;enabled&quot;:false},&quot;return_visitor&quot;:{&quot;action&quot;:&quot;show&quot;,&quot;custom_content&quot;:&quot;&quot;},&quot;slide_in&quot;:{&quot;display_in&quot;:&quot;bottom_right&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15},&quot;sticky_bar&quot;:{&quot;display_in&quot;:&quot;top&quot;,&quot;trigger&quot;:&quot;timer&quot;,&quot;scroll_percentage&quot;:null,&quot;timer&quot;:5,&quot;devices&quot;:&quot;all&quot;,&quot;show_once_every&quot;:15}},&quot;version&quot;:&quot;5&quot;}"
+        min-width="400 500 600 700 800">
+        <div data-style="full">
+            <div data-element="column" class="formkit-column">
+                <div class="formkit-header" data-element="header">
+                    <h3 class="ntm">ARC Prize : Newsletter</h3>
+                    <p>Subscribe to get started and receive official contest updates and news.</p>
+                </div>
+                <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+                <div data-element="fields" class="seva-fields formkit-fields">
+                    <div class="formkit-field"><input class="formkit-input" name="email_address"
+                            aria-label="Email Address" placeholder="Email Address" required="" type="email"></div>
+                    <button data-element="submit" class="formkit-submit formkit-submit bg-magenta"
+                        style="padding:10px 30px;">
+                        <div class="formkit-spinner">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div><span>Subscribe</span>
+                    </button>
+                </div>
+                <div class="formkit-disclaimer" data-element="disclaimer">
+                    <small>No spam. You can unsubscribe at anytime.</small>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+    
+    <a href="#" id="bg-animation">Toggle Animation</a>
+    
+</body>
+
+</html>

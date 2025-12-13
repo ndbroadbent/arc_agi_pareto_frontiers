@@ -22,9 +22,9 @@ DATA_DIR = Path(__file__).parent
 
 def load_official_data():
     """Load official leaderboard data"""
-    with open(DATA_DIR / "evaluations.json") as f:
+    with open(DATA_DIR / "data" / "evaluations.json") as f:
         evaluations = json.load(f)
-    with open(DATA_DIR / "models.json") as f:
+    with open(DATA_DIR / "data" / "models.json") as f:
         models = {m["id"]: m for m in json.load(f)}
     return evaluations, models
 
@@ -121,6 +121,7 @@ def plot_full_history(dataset: str = "v1_Semi_Private", output_file: str = None)
 
     x_line = np.logspace(-2, 4, 100)
     y_line = slope * np.log10(x_line) + intercept
+    y_line = np.clip(y_line, 0, 100)  # Clip to valid score range
     ax1.plot(x_line, y_line, 'k--', linewidth=2, alpha=0.5, label=f'Trend (R²={r_value**2:.2f})')
 
     ax1.set_xscale("log")
@@ -277,7 +278,6 @@ def print_efficiency_gains():
     comparisons = [
         ("40-50% bracket", "Ryan Greenblatt", 400, 43, "Akyürek TTT", 5, 47.5),
         ("50-60% bracket", "Jeremy Berman Dec", 29, 53.6, "Grok-4 approach", 2.56, 52),
-        ("70-80% bracket", "o3 low compute", 200, 75.7, "Product-of-Experts", 0.02, 71.6),
         ("75-80% bracket", "o3 low compute", 200, 75.7, "Jeremy Sept 2025", 8.42, 79.6),
     ]
 

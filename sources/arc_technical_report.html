@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="content-type"/>
+<title>ARC Prize 2024: Technical Report</title>
+<!--Generated on Wed Jan  8 05:26:15 2025 by LaTeXML (version 0.8.8) http://dlmf.nist.gov/LaTeXML/.-->
+<meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/ar5iv.0.7.9.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/ar5iv-fonts.0.7.9.min.css" rel="stylesheet" type="text/css"/>
+<link href="/static/browse/0.3.4/css/latexml_styles.css" rel="stylesheet" type="text/css"/>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.3.3/html2canvas.min.js"></script>
+<script src="/static/browse/0.3.4/js/addons_new.js"></script>
+<script src="/static/browse/0.3.4/js/feedbackOverlay.js"></script>
+<base href="/html/2412.04604v2/"/></head>
+<body>
+<nav class="ltx_page_navbar">
+<nav class="ltx_TOC">
+<ol class="ltx_toclist">
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S1" title="In ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1 </span>Introduction: ARC-AGI</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S1.SS1" title="In 1 Introduction: ARC-AGI ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.1 </span>Dataset Composition</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S1.SS2" title="In 1 Introduction: ARC-AGI ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">1.2 </span>Pre-2024 Progress</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S2" title="In ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2 </span>ARC Prize 2024 Results</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S2.SS1" title="In 2 ARC Prize 2024 Results ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.1 </span>Kaggle Leaderboard</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S2.SS2" title="In 2 ARC Prize 2024 Results ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.2 </span>Public Leaderboard</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S2.SS3" title="In 2 ARC Prize 2024 Results ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">2.3 </span>Paper Awards</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S3" title="In ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3 </span>Top Approaches</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S3.SS1" title="In 3 Top Approaches ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.1 </span>Deep Learning-Guided Program Synthesis</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S3.SS2" title="In 3 Top Approaches ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.2 </span>Test-Time Training</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S3.SS3" title="In 3 Top Approaches ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">3.3 </span>Combining Program Synthesis with Transduction</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S4" title="In ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4 </span>Future</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S4.SS1" title="In 4 Future ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.1 </span>ARC Prize: 2025 and Beyond</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S4.SS2" title="In 4 Future ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">4.2 </span>ARC-AGI-2</span></a></li>
+</ol>
+</li>
+<li class="ltx_tocentry ltx_tocentry_section"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S5" title="In ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">5 </span>Conclusion</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_section">
+<a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S6" title="In ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6 </span>Appendix</span></a>
+<ol class="ltx_toclist ltx_toclist_section">
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S6.SS1" title="In 6 Appendix ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6.1 </span>The ARC-AGI Ecosystem</span></a></li>
+<li class="ltx_tocentry ltx_tocentry_subsection"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#S6.SS2" title="In 6 Appendix ‣ ARC Prize 2024: Technical Report"><span class="ltx_text ltx_ref_title"><span class="ltx_tag ltx_tag_ref">6.2 </span>Acknowledgments</span></a></li>
+</ol>
+</li>
+</ol></nav>
+</nav>
+<div class="ltx_page_main">
+<div class="ltx_page_content">
+<article class="ltx_document ltx_authors_1line">
+<h1 class="ltx_title ltx_title_document">ARC Prize 2024: Technical Report</h1>
+<div class="ltx_authors">
+<span class="ltx_creator ltx_role_author">
+<span class="ltx_personname">
+François Chollet,
+Mike Knoop,
+Gregory Kamradt,
+Bryan Landers
+</span></span>
+</div>
+<div class="ltx_abstract">
+<h6 class="ltx_title ltx_title_abstract">Abstract</h6>
+<p class="ltx_p" id="id1.id1">As of December 5, 2024, the ARC-AGI benchmark is five years old and remains unbeaten. We believe it is currently the most important unsolved AI benchmark in the world because it seeks to measure generalization on novel tasks – the essence of intelligence – as opposed to skill at tasks that can be prepared for in advance. This year, we launched ARC Prize, a global competition to inspire new ideas and drive open progress towards AGI by reaching a target benchmark score of 85%. As a result, the state-of-the-art score on the ARC-AGI private evaluation set increased from 33% to 55.5%, propelled by several frontier AGI reasoning techniques including deep learning-guided program synthesis and test-time training. In this paper, we survey top approaches, review new open-source implementations, discuss the limitations of the ARC-AGI-1 dataset, and share key insights gained from the competition.</p>
+</div>
+<section class="ltx_section" id="S1">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">1 </span>Introduction: ARC-AGI</h2>
+<div class="ltx_para ltx_noindent" id="S1.p1">
+<p class="ltx_p" id="S1.p1.1">François Chollet first wrote about the limitations of deep learning in 2017  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib5" title="">5</a></cite>]. In 2019, he formalized these observations into a new definition of artificial general intelligence (AGI), characterizing it as a system capable of efficiently acquiring new skills and solving novel problems for which it was neither explicitly designed nor trained.  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib7" title="">7</a></cite>]</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S1.p2">
+<p class="ltx_p" id="S1.p2.1">Alongside this definition, Chollet published the Abstraction and Reasoning Corpus (ARC) benchmark  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib6" title="">6</a></cite>] (later renamed ARC-AGI to avoid name collisions with other AI benchmarks), as a first concrete attempt to measure this definition of intelligence. We will refer to this dataset as ARC-AGI-1. It is a set of independent “tasks” (see figure 1), each consisting of a number of “demonstration pairs” (two or more, with a median count of three) and one or more “test inputs”. A test pair consists of an “input grid”, a rectangular grid of variable size (up to a maximum size of 30 rows by 30 columns) where each cell can have one of ten distinct “values”, and an output grid which should be fully inferable from the characteristics of the input grid. The goal is to use the demonstration pairs to understand the nature of the task, and use this understanding to construct the output grid corresponding to each test input. The test taker is allowed two attempts per test input.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S1.p3">
+<p class="ltx_p" id="S1.p3.1">The defining characteristic of the benchmark is that it should not be possible to prepare for any of the tasks in advance. Every task in the dataset follows a different logic. All tasks were created by humans to ensure a high degree of novelty and diversity.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S1.p4">
+<p class="ltx_p" id="S1.p4.1">ARC-AGI tasks do not require specialized world knowledge (e.g., historical facts) nor language to solve. The only assumed prior knowledge is Core Knowledge  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib7" title="">7</a></cite>] – concepts such as objectness, basic topology, elementary integer arithmetic, etc. Human Core Knowledge has been investigated by Spelke et al.  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib23" title="">23</a></cite>]. These knowledge priors are acquired by children very early (typically before age four) and are universally shared by all humans. The ARC-AGI-1 public training tasks are designed to expose test-takers to all the Core Knowledge priors needed to solve ARC-AGI tasks.</p>
+</div>
+<section class="ltx_subsection" id="S1.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">1.1 </span>Dataset Composition</h3>
+<div class="ltx_para ltx_noindent" id="S1.SS1.p1">
+<p class="ltx_p" id="S1.SS1.p1.1">ARC-AGI-1 consists of 1,000 tasks split into four subsets:</p>
+<ul class="ltx_itemize" id="S1.I1">
+<li class="ltx_item" id="S1.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i1.p1">
+<p class="ltx_p" id="S1.I1.i1.p1.1">Public training tasks (400, easy) - Intended to demonstrate the task format and allow for learning the Core Knowledge priors.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i2.p1">
+<p class="ltx_p" id="S1.I1.i2.p1.1">Public evaluation tasks (400, hard) - Intended to let researchers locally evaluate their performance.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I1.i3.p1">
+<p class="ltx_p" id="S1.I1.i3.p1.1">Semi-private evaluation tasks (100, hard) - Intended to let us evaluate third-party approaches that rely on publicly-available commercial APIs. It is “semi-private” because while it hasn’t been publicly released, it has been exposed to commercial APIs and thus suffers from a risk of leakage.</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I1.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S1.I1.i4.p1">
+<p class="ltx_p" id="S1.I1.i4.p1.1">Private evaluation tasks (100, hard) - Intended to let us evaluate standalone approaches. It is fully private and theoretically free of leakage.</p>
+</div>
+</li>
+</ul>
+</div>
+<figure class="ltx_figure" id="S1.F1"><img alt="Refer to caption" class="ltx_graphics ltx_centering ltx_img_landscape" height="335" id="S1.F1.g1" src="extracted/6117936/arc_agi_task_example.jpg" width="598"/>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 1: </span>Example ARC-AGI task (0ca9ddb6).</figcaption>
+</figure>
+<div class="ltx_para ltx_noindent" id="S1.SS1.p2">
+<p class="ltx_p" id="S1.SS1.p2.1">State-of-the-art scores are only reported on the private evaluation task set in order to reduce the risk of overfitting and data contamination.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S1.SS1.p3">
+<p class="ltx_p" id="S1.SS1.p3.1">Another important characteristic of ARC-AGI tasks is that they are hard for AI systems, yet easy for humans. The original private evaluation tasks were originally tested by two people who scored 97% and 98%, and, together, solved all 100%. NYU published a recent study testing Mechanical Turk workers which showed 99% of public evaluation tasks were solved by at least one worker, with 10 workers assigned to each task.  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib18" title="">18</a></cite>]</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S1.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">1.2 </span>Pre-2024 Progress</h3>
+<div class="ltx_para ltx_noindent" id="S1.SS2.p1">
+<p class="ltx_p" id="S1.SS2.p1.1">ARC-AGI has been the target of three public competitions before ARC Prize 2024:</p>
+<ul class="ltx_itemize" id="S1.I2">
+<li class="ltx_item" id="S1.I2.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i1.p1">
+<p class="ltx_p" id="S1.I2.i1.p1.1">2020: First ARC-AGI Kaggle competition ($20,000 USD in prizes)  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib9" title="">9</a></cite>]</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S1.I2.i2.p1">
+<p class="ltx_p" id="S1.I2.i2.p1.1">2022: ARCathon 1 ($100,000 in prizes)  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib16" title="">16</a></cite>]</p>
+</div>
+</li>
+<li class="ltx_item" id="S1.I2.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S1.I2.i3.p1">
+<p class="ltx_p" id="S1.I2.i3.p1.1">2023: ARCathon 2 ($100,000 in prizes)  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib17" title="">17</a></cite>]</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para ltx_noindent" id="S1.SS2.p2">
+<p class="ltx_p" id="S1.SS2.p2.1">In the years following the original release of ARC-AGI-1, pure deep learning approaches turned out to perform poorly on ARC-AGI, as the classic deep learning paradigm works by relating new situations to situations seen at training time, with no adaptation or knowledge recombination at test time, making it impossible for such models to apprehend entirely novel tasks at test time. In the first Kaggle competition (2020), no deep-learning based approach scored above 1%. The original GPT-3 model from OpenAI scored 0% on the public evaluation via direct prompting.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S1.SS2.p3">
+<p class="ltx_p" id="S1.SS2.p3.1">This is why, despite being created before large language models (LLMs), ARC-AGI has resisted the rise of LLMs in the 2022-2024 period.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S1.SS2.p4">
+<p class="ltx_p" id="S1.SS2.p4.1">The first ARC-AGI competition ran on Kaggle in 2020  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib9" title="">9</a></cite>] with a top score of 20%. Four years later, the top score had only increased to 33%. This lack of progress on ARC-AGI can be attributed to lack of progress towards AGI. From 2020 to early 2024, the field of AI research was dominated by the scaling up of deep learning systems, which increased task-specific skills but did not improve the ability to tackle tasks without available training data at training time (i.e., general intelligence). Our view is that progress towards AGI had stalled during this period – AI systems had been getting bigger and memorizing ever more training data, but generality in frontier AI systems had been roughly static.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S2">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">2 </span>ARC Prize 2024 Results</h2>
+<section class="ltx_subsection" id="S2.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.1 </span>Kaggle Leaderboard</h3>
+<div class="ltx_para ltx_noindent" id="S2.SS1.p1">
+<p class="ltx_p" id="S2.SS1.p1.1">The poor performance of frontier AI systems on ARC-AGI at the start of 2024 was clear evidence of the conceptual limitations hindering AGI progress. In response, we launched ARC Prize  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib15" title="">15</a></cite>] to inspire AI researchers to work on new ideas and share them openly. Most frontier AI research is no longer being published by industry labs, which is why ARC Prize incentivizes and promotes open sharing.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S2.SS1.p2">
+<p class="ltx_p" id="S2.SS1.p2.1">ARC Prize 2024 launched on June 11, 2024, and ended November 10, 2024. The competition ran both on <a class="ltx_ref ltx_href" href="https://kaggle.org" title="">kaggle.com</a> and <a class="ltx_ref ltx_href" href="https://arcprize.org" title="">arcprize.org</a>. Prizes included a Grand Prize of $600,000 USD for the first team to reach 85% on the private evaluation set, $50,000 in progress prizes tied to the Kaggle leaderboard, and $75,000 in prizes for the best paper submissions. The Grand Prize was not claimed.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S2.SS1.p3">
+<p class="ltx_p" id="S2.SS1.p3.1">The 2024 winners are are shown in Table 1. All scores are open source and reproducible on <a class="ltx_ref ltx_href" href="https://arcprize.org" title="">arcprize.org</a>.</p>
+</div>
+<figure class="ltx_table" id="S2.T1">
+<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S2.T1.1">
+<thead class="ltx_thead">
+<tr class="ltx_tr" id="S2.T1.1.1.1">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_border_tt" id="S2.T1.1.1.1.1"><span class="ltx_text ltx_font_bold" id="S2.T1.1.1.1.1.1">Place</span></th>
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_border_tt" id="S2.T1.1.1.1.2"><span class="ltx_text ltx_font_bold" id="S2.T1.1.1.1.2.1">Name</span></th>
+<th class="ltx_td ltx_align_right ltx_th ltx_th_column ltx_border_tt" id="S2.T1.1.1.1.3"><span class="ltx_text ltx_font_bold" id="S2.T1.1.1.1.3.1">Score (Private evaluation set)</span></th>
+</tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr class="ltx_tr" id="S2.T1.1.2.1">
+<td class="ltx_td ltx_align_left ltx_border_t" id="S2.T1.1.2.1.1">1st</td>
+<td class="ltx_td ltx_align_left ltx_border_t" id="S2.T1.1.2.1.2">the ARChitects</td>
+<td class="ltx_td ltx_align_right ltx_border_t" id="S2.T1.1.2.1.3">53.5%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T1.1.3.2">
+<td class="ltx_td ltx_align_left" id="S2.T1.1.3.2.1">2nd</td>
+<td class="ltx_td ltx_align_left" id="S2.T1.1.3.2.2">Guillermo Barbadillo</td>
+<td class="ltx_td ltx_align_right" id="S2.T1.1.3.2.3">40%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T1.1.4.3">
+<td class="ltx_td ltx_align_left" id="S2.T1.1.4.3.1">3rd</td>
+<td class="ltx_td ltx_align_left" id="S2.T1.1.4.3.2">alijs</td>
+<td class="ltx_td ltx_align_right" id="S2.T1.1.4.3.3">40%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T1.1.5.4">
+<td class="ltx_td ltx_align_left" id="S2.T1.1.5.4.1">4th</td>
+<td class="ltx_td ltx_align_left" id="S2.T1.1.5.4.2">William Wu</td>
+<td class="ltx_td ltx_align_right" id="S2.T1.1.5.4.3">37%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T1.1.6.5">
+<td class="ltx_td ltx_align_left ltx_border_bb" id="S2.T1.1.6.5.1">5th</td>
+<td class="ltx_td ltx_align_left ltx_border_bb" id="S2.T1.1.6.5.2">PoohAI</td>
+<td class="ltx_td ltx_align_right ltx_border_bb" id="S2.T1.1.6.5.3">37%</td>
+</tr>
+</tbody>
+</table>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 1: </span>ARC Prize 2024 Winners.</figcaption>
+</figure>
+<div class="ltx_para ltx_noindent" id="S2.SS1.p4">
+<p class="ltx_p" id="S2.SS1.p4.1">The winners competed on Kaggle, where their solutions attempted to solve the 100 tasks of the private evaluation set on a virtual machine that featured a single P100 GPU in under 12 hours with no internet access. Only those who open-sourced their solution could be named as a winner and claim prizes. MindsAI achieved the highest score of 55.5% on the private evaluation set during the competition but chose not to open source their solution, and was therefore ineligible for a prize.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S2.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.2 </span>Public Leaderboard</h3>
+<div class="ltx_para ltx_noindent" id="S2.SS2.p1">
+<p class="ltx_p" id="S2.SS2.p1.1">In addition to the Kaggle leaderboard, ARC Prize also featured a secondary leaderboard, ARC-AGI-Pub, which allowed internet access and relaxed compute constraints, in order to evaluate the performance achievable with closed-source frontier models. Due to the risk of data leakage, submissions were not verified on the private evaluation set, but rather on the “semi-private” evaluation set (100 tasks). We report results alongside the public evaluation set (400 tasks) to guard against overfitting. We consider scores overfit if semi-private and public evaluation set scores exceed <math alttext="\pm" class="ltx_Math" display="inline" id="S2.SS2.p1.1.m1.1"><semantics id="S2.SS2.p1.1.m1.1a"><mo id="S2.SS2.p1.1.m1.1.1" xref="S2.SS2.p1.1.m1.1.1.cmml">±</mo><annotation-xml encoding="MathML-Content" id="S2.SS2.p1.1.m1.1b"><csymbol cd="latexml" id="S2.SS2.p1.1.m1.1.1.cmml" xref="S2.SS2.p1.1.m1.1.1">plus-or-minus</csymbol></annotation-xml><annotation encoding="application/x-tex" id="S2.SS2.p1.1.m1.1c">\pm</annotation><annotation encoding="application/x-llamapun" id="S2.SS2.p1.1.m1.1d">±</annotation></semantics></math>10% absolute difference. All scores are open source and reproducible on <a class="ltx_ref ltx_href" href="https://arcprize.org" title="">arcprize.org</a>.</p>
+</div>
+<figure class="ltx_table" id="S2.T2">
+<table class="ltx_tabular ltx_centering ltx_guessed_headers ltx_align_middle" id="S2.T2.1">
+<thead class="ltx_thead">
+<tr class="ltx_tr" id="S2.T2.1.1.1">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_column ltx_th_row ltx_border_tt" id="S2.T2.1.1.1.1"><span class="ltx_text ltx_font_bold" id="S2.T2.1.1.1.1.1">Name</span></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt" id="S2.T2.1.1.1.2"><span class="ltx_text ltx_font_bold" id="S2.T2.1.1.1.2.1">Semi-private eval</span></th>
+<th class="ltx_td ltx_align_center ltx_th ltx_th_column ltx_border_tt" id="S2.T2.1.1.1.3"><span class="ltx_text ltx_font_bold" id="S2.T2.1.1.1.3.1">Public eval</span></th>
+</tr>
+</thead>
+<tbody class="ltx_tbody">
+<tr class="ltx_tr" id="S2.T2.1.2.1">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_t" id="S2.T2.1.2.1.1">Jeremy Berman</th>
+<td class="ltx_td ltx_align_center ltx_border_t" id="S2.T2.1.2.1.2">53.6%</td>
+<td class="ltx_td ltx_align_center ltx_border_t" id="S2.T2.1.2.1.3">58.5%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T2.1.3.2">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" id="S2.T2.1.3.2.1">Akyürek et al.</th>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.3.2.2">47.5%</td>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.3.2.3">62.8%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T2.1.4.3">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" id="S2.T2.1.4.3.1">Ryan Greenblatt</th>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.4.3.2">43%</td>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.4.3.3">42%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T2.1.5.4">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" id="S2.T2.1.5.4.1">OpenAI o1-preview (pass@1)</th>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.5.4.2">18%</td>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.5.4.3">21%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T2.1.6.5">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" id="S2.T2.1.6.5.1">Anthropic Claude 3.5 Sonnet (pass@1)</th>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.6.5.2">14%</td>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.6.5.3">21%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T2.1.7.6">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row" id="S2.T2.1.7.6.1">OpenAI GPT-4o (pass@1)</th>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.7.6.2">5%</td>
+<td class="ltx_td ltx_align_center" id="S2.T2.1.7.6.3">9%</td>
+</tr>
+<tr class="ltx_tr" id="S2.T2.1.8.7">
+<th class="ltx_td ltx_align_left ltx_th ltx_th_row ltx_border_bb" id="S2.T2.1.8.7.1">Google Gemini 1.5 (pass@1)</th>
+<td class="ltx_td ltx_align_center ltx_border_bb" id="S2.T2.1.8.7.2">4.5%</td>
+<td class="ltx_td ltx_align_center ltx_border_bb" id="S2.T2.1.8.7.3">8%</td>
+</tr>
+</tbody>
+</table>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_table">Table 2: </span>ARC-AGI-Pub leaderboard.</figcaption>
+</figure>
+<div class="ltx_para ltx_noindent" id="S2.SS2.p2">
+<p class="ltx_p" id="S2.SS2.p2.1">This leaderboard offered entrants approximately 1,000 times more compute than the Kaggle leaderboard. ARC-AGI-Pub entries were allowed to consume up to $10,000 in API credits, whereas entries on Kaggle could only consume the equivalent of $10 of compute per entry. ARC Prize covered API fees for public leaderboard high score submission verification.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S2.SS2.p3">
+<p class="ltx_p" id="S2.SS2.p3.1">Final 2024 top scores on the public leaderboard are shown in Table 2. The “pass@1” commercial API results use a publicly available direct prompting approach (identical for all models.)</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S2.SS2.p4">
+<p class="ltx_p" id="S2.SS2.p4.1">Surprisingly, both the competition and secondary public leaderboard top scores tracked closely. This suggests algorithmic improvements towards AGI hold significant power and that massive compute may not be necessary in order to beat ARC-AGI.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S2.SS3">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">2.3 </span>Paper Awards</h3>
+<div class="ltx_para ltx_noindent" id="S2.SS3.p1">
+<p class="ltx_p" id="S2.SS3.p1.1">ARC Prize 2024 also featured “Paper Awards” to reward novel concepts regardless of how their solutions scored. Prizes were awarded to the following papers. All papers are shared alongside open source code on <a class="ltx_ref ltx_href" href="https://arcprize.org" title="">arcprize.org</a>.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S2.SS3.p2">
+<ul class="ltx_itemize" id="S2.I1">
+<li class="ltx_item" id="S2.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S2.I1.i1.p1">
+<p class="ltx_p" id="S2.I1.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S2.I1.i1.p1.1.1">First place</span>: Li et al., <span class="ltx_text ltx_font_italic" id="S2.I1.i1.p1.1.2">“Combining Induction and Transduction for Abstract Reasoning”</span></p>
+</div>
+</li>
+<li class="ltx_item" id="S2.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S2.I1.i2.p1">
+<p class="ltx_p" id="S2.I1.i2.p1.1"><span class="ltx_text ltx_font_bold" id="S2.I1.i2.p1.1.1">Second place</span>: Akyürek et al., <span class="ltx_text ltx_font_italic" id="S2.I1.i2.p1.1.2">“The Surprising Effectiveness of Test-Time Training for Abstract Reasoning”</span></p>
+</div>
+</li>
+<li class="ltx_item" id="S2.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S2.I1.i3.p1">
+<p class="ltx_p" id="S2.I1.i3.p1.1"><span class="ltx_text ltx_font_bold" id="S2.I1.i3.p1.1.1">Third place</span>: Bonnet and Macfarlane, <span class="ltx_text ltx_font_italic" id="S2.I1.i3.p1.1.2">“Searching Latent Program Spaces”</span></p>
+</div>
+</li>
+<li class="ltx_item" id="S2.I1.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S2.I1.i4.p1">
+<p class="ltx_p" id="S2.I1.i4.p1.1"><span class="ltx_text ltx_font_bold" id="S2.I1.i4.p1.1.1">Runners up</span>:</p>
+<ul class="ltx_itemize" id="S2.I1.i4.I1">
+<li class="ltx_item" id="S2.I1.i4.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold" id="S2.I1.i4.I1.i1.1.1.1">–</span></span>
+<div class="ltx_para" id="S2.I1.i4.I1.i1.p1">
+<p class="ltx_p" id="S2.I1.i4.I1.i1.p1.1">Franzen et al., (the ARChitects): <span class="ltx_text ltx_font_italic" id="S2.I1.i4.I1.i1.p1.1.1">“The LLM ARChitect: Solving ARC-AGI Is A Matter of Perspective”</span></p>
+</div>
+</li>
+<li class="ltx_item" id="S2.I1.i4.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold" id="S2.I1.i4.I1.i2.1.1.1">–</span></span>
+<div class="ltx_para" id="S2.I1.i4.I1.i2.p1">
+<p class="ltx_p" id="S2.I1.i4.I1.i2.p1.1">Barbadillo, <span class="ltx_text ltx_font_italic" id="S2.I1.i4.I1.i2.p1.1.1">“Omni-ARC”</span></p>
+</div>
+</li>
+<li class="ltx_item" id="S2.I1.i4.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold" id="S2.I1.i4.I1.i3.1.1.1">–</span></span>
+<div class="ltx_para" id="S2.I1.i4.I1.i3.p1">
+<p class="ltx_p" id="S2.I1.i4.I1.i3.p1.1">Fletcher-Hill, <span class="ltx_text ltx_font_italic" id="S2.I1.i4.I1.i3.p1.1.1">“Mini-ARC: Solving Abstraction and Reasoning Puzzles with Small Transformer Models”</span></p>
+</div>
+</li>
+<li class="ltx_item" id="S2.I1.i4.I1.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold" id="S2.I1.i4.I1.i4.1.1.1">–</span></span>
+<div class="ltx_para" id="S2.I1.i4.I1.i4.p1">
+<p class="ltx_p" id="S2.I1.i4.I1.i4.p1.1">Ouellette, <span class="ltx_text ltx_font_italic" id="S2.I1.i4.I1.i4.p1.1.1">“Towards Efficient Neurally-Guided Program Induction for ARC-AGI”</span></p>
+</div>
+</li>
+<li class="ltx_item" id="S2.I1.i4.I1.i5" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item"><span class="ltx_text ltx_font_bold" id="S2.I1.i4.I1.i5.1.1.1">–</span></span>
+<div class="ltx_para ltx_noindent" id="S2.I1.i4.I1.i5.p1">
+<p class="ltx_p" id="S2.I1.i4.I1.i5.p1.1">Puget, <span class="ltx_text ltx_font_italic" id="S2.I1.i4.I1.i5.p1.1.1">“A 2D nGPT Model For ARC Prize”</span></p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para ltx_noindent" id="S2.SS3.p3">
+<p class="ltx_p" id="S2.SS3.p3.1">In total, 1,430 teams submitted 17,789 entries for ARC Prize 2024. Many well-funded startups have also shifted priorities to work on ARC-AGI – we’ve heard from seven such companies this year. Additionally, multiple large corporate labs have now spun up internal efforts to tackle ARC-AGI.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S2.SS3.p4">
+<p class="ltx_p" id="S2.SS3.p4.1">While we have a long way to go to reach AGI, we’re excited that ARC Prize has catalyzed several new open source frontier AGI reasoning approaches, in particular test-time training, an approach we first observed in use by Jack Cole and Mohamed Osman in 2023 and subsequently popularized this year by ARC Prize.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S3">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">3 </span>Top Approaches</h2>
+<div class="ltx_para ltx_noindent" id="S3.p1">
+<p class="ltx_p" id="S3.p1.1">Until 2024, all top ARC-AGI approaches relied on discrete program search, starting with the 2020 winning entry by icecuber  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib9" title="">9</a></cite>], which exclusively leveraged brute-force program search to achieve 20% on the private evaluation set.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.p2">
+<p class="ltx_p" id="S3.p2.1">Over the next four years, progress was slow. Despite the advent of LLMs (e.g., GPT-3, 3.5, 4), attempts to use these systems to beat ARC-AGI were unsuccessful. Advancement primarily came in the form of improved domain-specific languages (DSLs), notably one created by Michael Hodel  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib12" title="">12</a></cite>] which improved the performance of the program search process.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.p3">
+<p class="ltx_p" id="S3.p3.1">Progress re-accelerated, however, during ARC Prize 2024, catalyzed by three major categories of approaches:</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.p4">
+<ul class="ltx_itemize" id="S3.I1">
+<li class="ltx_item" id="S3.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S3.I1.i1.p1">
+<p class="ltx_p" id="S3.I1.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I1.i1.p1.1.1">Deep learning-guided program synthesis:</span> Leveraging deep learning models, particularly specialized code LLMs, to generate task-solving programs or guide the program search process beyond blind brute-force methods.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S3.I1.i2.p1">
+<p class="ltx_p" id="S3.I1.i2.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I1.i2.p1.1.1">Test-time training (TTT) for transductive models<span class="ltx_note ltx_role_footnote" id="footnote1"><sup class="ltx_note_mark">1</sup><span class="ltx_note_outer"><span class="ltx_note_content"><sup class="ltx_note_mark">1</sup><span class="ltx_tag ltx_tag_note"><span class="ltx_text ltx_font_medium" id="footnote1.1.1.1">1</span></span><span class="ltx_text ltx_font_medium" id="footnote1.5">A “transductive” model is a model that attempts to directly predict the output grid given a test input grid and a task specification, instead of first trying to write down a program that matches the task.</span></span></span></span>:</span> Fine-tuning an LLM at training time on a given ARC-AGI task specification in order to recombine the prior knowledge of the LLM into a new model adapted to the task at hand.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I1.i3.p1">
+<p class="ltx_p" id="S3.I1.i3.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I1.i3.p1.1.1">Combining program synthesis together with transductive models:</span> Merging together the two approaches above into a single super-approach, based on the observation that each approach tends to solve different kinds of tasks.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.p5">
+<p class="ltx_p" id="S3.p5.1">The first exciting accomplishment of the year came from Ryan Greenblatt, who reached 42% on the ARC-AGI-Pub leaderboard  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib11" title="">11</a></cite>] using an LLM-guided program synthesis approach. His solution uses GPT-4o to search thousands of Python programs per task (and iteratively debug the most promising ones) to find a program that successfully maps the task input/output examples.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.p6">
+<p class="ltx_p" id="S3.p6.1">During the 5-month contest period, one of the top scoring teams, MindsAI, improved its score on ARC-AGI-1 private evaluation set from 33% (achieved by the same team at the end of the 2023 competition) to 55.5%. MindsAI pioneered test-time training for ARC-AGI, beginning in 2023. While they chose not to publicly share their 2024 TTT implementation, they inspired many teams to invent their own.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.p7">
+<p class="ltx_p" id="S3.p7.1">Notably, ARC Prize 2024 1st place winners, the ARChitects, used TTT to score 53.5% on the private evaluation and the 2nd place paper award winners, Ekin Akyürek and team, used TTT to score 47.5% on semi-private evaluation set. Both were open sourced as a result of the competition and are available on <a class="ltx_ref ltx_href" href="https://arcprize.org" title="">arcprize.org</a>.</p>
+</div>
+<figure class="ltx_figure" id="S3.F2"><svg class="ltx_picture ltx_centering" height="220.4" id="S3.F2.pic1" overflow="visible" version="1.1" width="471.6"><g fill="#000000" stroke="#000000" stroke-width="0.4pt" transform="translate(0,220.4) matrix(1 0 0 -1 0 0) translate(53.59,0) translate(0,37.37) matrix(1.0 0.0 0.0 1.0 -53.59 -37.37)"><g class="ltx_nestedsvg" transform="matrix(1 0 0 1 0 0) translate(88.41,0) translate(0,37.37)"><g color="#BFBFBF" fill="#BFBFBF" stroke="#BFBFBF" stroke-width="0.2pt"><path d="M 0 0 L 0 173.95 M 58.9 0 L 58.9 173.95 M 117.8 0 L 117.8 173.95 M 176.7 0 L 176.7 173.95 M 235.61 0 L 235.61 173.95 M 294.51 0 L 294.51 173.95 M 353.41 0 L 353.41 173.95" style="fill:none"></path></g><g color="#BFBFBF" fill="#BFBFBF" stroke="#BFBFBF" stroke-width="0.2pt"><path d="M -34.81 0 L 382.92 0 M -34.81 34.79 L 382.92 34.79 M -34.81 69.58 L 382.92 69.58 M -34.81 104.37 L 382.92 104.37 M -34.81 139.16 L 382.92 139.16 M -34.81 173.95 L 382.92 173.95" style="fill:none"></path></g><g color="#808080" fill="#808080" stroke="#808080" stroke-width="0.2pt"><path d="M 0 0 L 0 5.91 M 58.9 0 L 58.9 5.91 M 117.8 0 L 117.8 5.91 M 176.7 0 L 176.7 5.91 M 235.61 0 L 235.61 5.91 M 294.51 0 L 294.51 5.91 M 353.41 0 L 353.41 5.91 M 0 173.95 L 0 168.05 M 58.9 173.95 L 58.9 168.05 M 117.8 173.95 L 117.8 168.05 M 176.7 173.95 L 176.7 168.05 M 235.61 173.95 L 235.61 168.05 M 294.51 173.95 L 294.51 168.05 M 353.41 173.95 L 353.41 168.05" style="fill:none"></path></g><g color="#808080" fill="#808080" stroke="#808080" stroke-width="0.2pt"><path d="M -34.81 0 L -28.91 0 M -34.81 34.79 L -28.91 34.79 M -34.81 69.58 L -28.91 69.58 M -34.81 104.37 L -28.91 104.37 M -34.81 139.16 L -28.91 139.16 M -34.81 173.95 L -28.91 173.95 M 382.92 0 L 377.02 0 M 382.92 34.79 L 377.02 34.79 M 382.92 69.58 L 377.02 69.58 M 382.92 104.37 L 377.02 104.37 M 382.92 139.16 L 377.02 139.16 M 382.92 173.95 L 377.02 173.95" style="fill:none"></path></g><g fill="#000000" stroke="#000000" stroke-width="0.4pt"><path d="M -34.81 0 L -34.81 173.95 L 382.92 173.95 L 382.92 0 L -34.81 0 Z" style="fill:none"></path><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -13.84 -13.81)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="27.67"><span class="ltx_text" id="S3.F2.pic1.7.7.7.7.7.1.1">2019</span></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 45.06 -13.81)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="27.67"><span class="ltx_text" id="S3.F2.pic1.8.8.8.8.8.1.1">2020</span></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 103.97 -13.81)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="27.67"><span class="ltx_text" id="S3.F2.pic1.9.9.9.9.9.1.1">2021</span></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 162.87 -13.81)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="27.67"><span class="ltx_text" id="S3.F2.pic1.10.10.10.10.10.1.1">2022</span></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 221.77 -13.81)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="27.67"><span class="ltx_text" id="S3.F2.pic1.11.11.11.11.11.1.1">2023</span></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 280.67 -13.81)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="27.67"><span class="ltx_text" id="S3.F2.pic1.12.12.12.12.12.1.1">2024</span></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 339.57 -13.81)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="27.67"><span class="ltx_text" id="S3.F2.pic1.13.13.13.13.13.1.1">2025</span></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -46.62 -4.46)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="6.92"><math alttext="0" class="ltx_Math" display="inline" id="S3.F2.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.m1.1"><semantics id="S3.F2.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.m1.1a"><mn id="S3.F2.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.m1.1.1" xref="S3.F2.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.m1.1.1.cmml">0</mn><annotation-xml encoding="MathML-Content" id="S3.F2.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.m1.1b"><cn id="S3.F2.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.m1.1.1.cmml" type="integer" xref="S3.F2.pic1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.1.m1.1.1">0</cn></annotation-xml></semantics></math></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -53.54 30.33)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="13.84"><math alttext="20" class="ltx_Math" display="inline" id="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1"><semantics id="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1a"><mn id="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1.1" xref="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1.1.cmml">20</mn><annotation-xml encoding="MathML-Content" id="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1b"><cn id="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1.1.cmml" type="integer" xref="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1.1">20</cn></annotation-xml><annotation encoding="application/x-tex" id="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1c">20</annotation><annotation encoding="application/x-llamapun" id="S3.F2.pic1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1.1.1.1.1.1.1.1.1.m1.1d">20</annotation></semantics></math></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -53.54 65.12)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="13.84"><math alttext="40" class="ltx_Math" display="inline" id="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1"><semantics id="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1a"><mn id="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1.1" xref="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1.1.cmml">40</mn><annotation-xml encoding="MathML-Content" id="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1b"><cn id="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1.1.cmml" type="integer" xref="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1.1">40</cn></annotation-xml><annotation encoding="application/x-tex" id="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1c">40</annotation><annotation encoding="application/x-llamapun" id="S3.F2.pic1.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.3.1.1.1.1.1.1.1.1.1.m1.1d">40</annotation></semantics></math></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -53.54 99.91)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="13.84"><math alttext="60" class="ltx_Math" display="inline" id="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1"><semantics id="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1a"><mn id="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1.1" xref="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1.1.cmml">60</mn><annotation-xml encoding="MathML-Content" id="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1b"><cn id="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1.1.cmml" type="integer" xref="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1.1">60</cn></annotation-xml><annotation encoding="application/x-tex" id="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1c">60</annotation><annotation encoding="application/x-llamapun" id="S3.F2.pic1.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.4.1.1.1.1.1.1.1.1.1.m1.1d">60</annotation></semantics></math></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -53.54 134.71)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="13.84"><math alttext="80" class="ltx_Math" display="inline" id="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1"><semantics id="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1a"><mn id="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1.1" xref="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1.1.cmml">80</mn><annotation-xml encoding="MathML-Content" id="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1b"><cn id="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1.1.cmml" type="integer" xref="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1.1">80</cn></annotation-xml><annotation encoding="application/x-tex" id="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1c">80</annotation><annotation encoding="application/x-llamapun" id="S3.F2.pic1.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.1.1.1.1.1.1.1.1.1.m1.1d">80</annotation></semantics></math></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -60.46 169.5)"><foreignobject height="8.92" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="20.76"><math alttext="100" class="ltx_Math" display="inline" id="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1"><semantics id="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1a"><mn id="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1.1" xref="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1.1.cmml">100</mn><annotation-xml encoding="MathML-Content" id="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1b"><cn id="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1.1.cmml" type="integer" xref="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1.1">100</cn></annotation-xml><annotation encoding="application/x-tex" id="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1c">100</annotation><annotation encoding="application/x-llamapun" id="S3.F2.pic1.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.6.1.1.1.1.1.1.1.1.1.m1.1d">100</annotation></semantics></math></foreignobject></g><clippath id="pgfcp1"><path d="M -34.81 0 L 382.92 0 L 382.92 173.95 L -34.81 173.95 Z"></path></clippath><g clip-path="url(#pgfcp1)"><g fill="#0000FF" stroke="#0000FF"><path d="M 0 0 L 83.05 35.83 L 186.13 49.58 L 245.03 52.97 L 255.04 54.62 L 318.66 59.84 L 348.11 96.54" style="fill:none"></path></g><g></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 64.99 43.9)"><foreignobject height="11.15" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="36.13"><span class="ltx_text" id="S3.F2.pic1.14.14.14.14.14.1.1.1">20.6%</span></foreignobject></g><g></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 168.06 61.3)"><foreignobject height="11.15" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="36.13"><span class="ltx_text" id="S3.F2.pic1.15.15.15.15.15.2.1.1">28.5%</span></foreignobject></g><g></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 236.98 70)"><foreignobject height="11.15" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="36.13"><span class="ltx_text" id="S3.F2.pic1.16.16.16.16.16.3.1.1">31.4%</span></foreignobject></g><g></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 300.59 80.43)"><foreignobject height="11.15" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="36.13"><span class="ltx_text" id="S3.F2.pic1.17.17.17.17.17.4.1.1">34.3%</span></foreignobject></g><g></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 330.04 108.27)"><foreignobject height="11.15" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="36.13"><span class="ltx_text" id="S3.F2.pic1.18.18.18.18.18.5.1.1">55.5%</span></foreignobject></g><g></g></g><g color="#0000FF" fill="#0000FF" stroke="#0000FF"><path d="M 2.77 0 C 2.77 1.53 1.53 2.77 0 2.77 C -1.53 2.77 -2.77 1.53 -2.77 0 C -2.77 -1.53 -1.53 -2.77 0 -2.77 C 1.53 -2.77 2.77 -1.53 2.77 0 Z M 0 0"></path><path d="M 85.82 35.83 C 85.82 37.36 84.58 38.6 83.05 38.6 C 81.52 38.6 80.28 37.36 80.28 35.83 C 80.28 34.31 81.52 33.07 83.05 33.07 C 84.58 33.07 85.82 34.31 85.82 35.83 Z M 83.05 35.83"></path><path d="M 188.9 49.58 C 188.9 51.11 187.66 52.34 186.13 52.34 C 184.6 52.34 183.36 51.11 183.36 49.58 C 183.36 48.05 184.6 46.81 186.13 46.81 C 187.66 46.81 188.9 48.05 188.9 49.58 Z M 186.13 49.58"></path><path d="M 247.8 52.97 C 247.8 54.5 246.56 55.74 245.03 55.74 C 243.5 55.74 242.26 54.5 242.26 52.97 C 242.26 51.44 243.5 50.2 245.03 50.2 C 246.56 50.2 247.8 51.44 247.8 52.97 Z M 245.03 52.97"></path><path d="M 257.81 54.62 C 257.81 56.15 256.57 57.39 255.04 57.39 C 253.51 57.39 252.28 56.15 252.28 54.62 C 252.28 53.09 253.51 51.85 255.04 51.85 C 256.57 51.85 257.81 53.09 257.81 54.62 Z M 255.04 54.62"></path><path d="M 321.42 59.84 C 321.42 61.37 320.18 62.61 318.66 62.61 C 317.13 62.61 315.89 61.37 315.89 59.84 C 315.89 58.31 317.13 57.07 318.66 57.07 C 320.18 57.07 321.42 58.31 321.42 59.84 Z M 318.66 59.84"></path><path d="M 350.87 96.54 C 350.87 98.07 349.64 99.31 348.11 99.31 C 346.58 99.31 345.34 98.07 345.34 96.54 C 345.34 95.02 346.58 93.78 348.11 93.78 C 349.64 93.78 350.87 95.02 350.87 96.54 Z M 348.11 96.54"></path></g><g fill="#000000" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 160.2 -32.76)"><foreignobject height="9.46" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="27.71"><span class="ltx_text" id="S3.F2.pic1.19.19.19.19.19.1.1">Year</span></foreignobject></g><g fill="#000000" stroke="#000000" transform="matrix(0.0 1.0 -1.0 0.0 -73.42 40.64)"><foreignobject height="13.84" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="92.67"><span class="ltx_text" id="S3.F2.pic1.20.20.20.20.20.1.1">High Score (%)</span></foreignobject></g><g fill="#FFFFFF" stroke="#000000"><path d="M -22 145.71 h 260.15 v 22.75 h -260.15 Z"></path></g><g fill="#FFFFFF" stroke="#000000" transform="matrix(1.0 0.0 0.0 1.0 -17.85 148.47)"><g class="ltx_tikzmatrix" transform="matrix(1 0 0 -1 0 8.61)"><g class="ltx_tikzmatrix_row" transform="matrix(1 0 0 1 0 8.61)"><g class="ltx_tikzmatrix_col ltx_nopad_l ltx_nopad_r" fill="#0000FF" stroke="#0000FF" transform="matrix(1 0 0 -1 0 0) translate(0.28,0)"><path d="M 0 0 L 11.81 0 L 23.62 0" style="fill:none"></path><path d="M 14.58 0 C 14.58 1.53 13.34 2.77 11.81 2.77 C 10.28 2.77 9.04 1.53 9.04 0 C 9.04 -1.53 10.28 -2.77 11.81 -2.77 C 13.34 -2.77 14.58 -1.53 14.58 0 Z M 11.81 0"></path></g><g class="ltx_tikzmatrix_col ltx_nopad_l ltx_nopad_r" fill="#000000" stroke="#000000" transform="matrix(1 0 0 -1 24.18 0) translate(113.84,0) matrix(1.0 0.0 0.0 1.0 -111.07 -3.77)"><foreignobject height="12.3" overflow="visible" transform="matrix(1 0 0 -1 0 16.6)" width="222.53"><span class="ltx_text" id="S3.F2.pic1.21.21.21.21.21.1.1.1.1.1">ARC-AGI-1 Private Eval High Score</span></foreignobject></g></g></g></g></g></g></g></svg>
+<figcaption class="ltx_caption ltx_centering"><span class="ltx_tag ltx_tag_figure">Figure 2: </span>ARC-AGI-1 high scores over time</figcaption>
+</figure>
+<section class="ltx_subsection" id="S3.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.1 </span>Deep Learning-Guided Program Synthesis</h3>
+<div class="ltx_para ltx_noindent" id="S3.SS1.p1">
+<p class="ltx_p" id="S3.SS1.p1.1">Upon releasing ARC-AGI in 2019, Chollet suggested that it could be understood as a program synthesis benchmark, and that it could be solved by leveraging deep learning models to guide a discrete program search process – thereby solving the bottleneck of program synthesis, combinatorial explosion. Such an approach was described in detail in Chollet’s AAAI Fall Symposium talk in November 2020  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib8" title="">8</a></cite>]. The 2020 competition was entirely dominated by brute-force program search technique, and the rise of LLMs capable of generating code from 2023 onwards led to more efficient program synthesis solutions that used LLMs to write candidate programs that would then be evaluated by a code interpreter.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS1.p2">
+<p class="ltx_p" id="S3.SS1.p2.1">Program synthesis for ARC-AGI has so far come in the following flavors:</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS1.p3">
+<ul class="ltx_itemize" id="S3.I2">
+<li class="ltx_item" id="S3.I2.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I2.i1.p1">
+<p class="ltx_p" id="S3.I2.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I2.i1.p1.1.1">Brute-force search over a Domain Specific Language (DSL)</span>: This approach involves exhaustively searching the space of possible programs within a predefined DSL. While theoretically complete, it cannot scale on its own to complex programs as it suffers from combinatorial explosion as the size of the DSL and the size of the desired program grow. This is the first approach to have yielded positive results on ARC-AGI, and as early as 2020 we had a proof of existence of a very simple, relatively low-compute brute-force strategy that could achieve 49% on the private evaluation set by ensembling all 2020 competition entries together. The highest score seen on any single Kaggle submission with this approach has been 40% on the private evaluation set (by Agnis Liukis, team name alijs.)</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I2.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I2.i2.p1">
+<p class="ltx_p" id="S3.I2.i2.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I2.i2.p1.1.1">LLM-powered program generation in open-ended languages</span>: LLMs pretrained on programming-related data can be used to generate programs in general-purpose languages like Python. Greenblatt  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib11" title="">11</a></cite>] demonstrated an approach that prompted GPT-4o with a task description (containing the task’s demonstration pairs) to generate thousands of candidate Python programs to solve the task, which were then run by a code interpreter and selected based on their performance on the demonstration pairs. To work well, this approach requires significant prompt engineering efforts and relies on deterministic evaluation of potentially vast numbers of generated programs.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I2.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I2.i3.p1">
+<p class="ltx_p" id="S3.I2.i3.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I2.i3.p1.1.1">LLM-guided discrete program search over a DSL</span>: This approach combines some of the strengths of both DSL-based discrete program search and LLMs. Ouellette  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib21" title="">21</a></cite>] demonstrated this strategy using an LLM to guide the search process within a DSL, effectively reducing the search space and improving efficiency.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I2.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I2.i4.p1">
+<p class="ltx_p" id="S3.I2.i4.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I2.i4.p1.1.1">LLM-powered iterative program debugging</span>: Instead of generating complete programs from scratch, LLMs can be used to iteratively debug and refine programs that are heuristically generated or close to correct. Greenblatt  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib11" title="">11</a></cite>] also explored this approach, using LLMs to identify and rectify errors in the most promising incorrect programs (selected via a heuristic criterion), leading to improved performance on ARC-AGI.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS1.p4">
+<p class="ltx_p" id="S3.SS1.p4.1">One approach that has not been tried so far (likely because it is technically challenging) but that we expect to perform well in the future, is the use of specialist deep learning models to guide the branching decisions of a discrete program search process – similar to what can be seen in the AlphaProof system from Google DeepMind  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib2" title="">2</a></cite>].</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS1.p5">
+<p class="ltx_p" id="S3.SS1.p5.1">We expect that program synthesis, together with closely related test-time search techniques, will be adopted by every frontier AI system over the next 12 to 24 months. This will result in a stronger need for formal efficiency reporting with benchmark scores in the future, since any search-based approach can always score higher if provided with more compute, and it is thus no longer possible to assign a score to an approach, but only to the combination of an approach plus a compute budget. For instance, we estimate that an 85% ARC-AGI score could be achieved by an approach like Greenblatt’s when generating, evaluating, and debugging approximately 100,000,000 programs per task, which would represent a multi-million dollar compute budget to solve 100 tasks.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS1.p6">
+<p class="ltx_p" id="S3.SS1.p6.1">We also note that deep learning-guided program synthesis does not currently decisively beat DSL-based brute-force program search – both score in the 40% range today with comparable compute budgets. We expect that more efficient program search techniques leveraging deep learning should be able to pull away from brute-force search in the future.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S3.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.2 </span>Test-Time Training</h3>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p1">
+<p class="ltx_p" id="S3.SS2.p1.1">The classical deep learning paradigm, exemplified by LLMs from the 2022-2023 period, involves first training a model on a large dataset and then performing inference with a frozen version of the model. However, solving ARC-AGI requires going beyond simple fetching and application of memorized patterns – it necessitates the ability to adapt to the specific task at hand at test time. This has led to the emergence of test-time training (TTT), also known as test-time fine-tuning (TTFT), as a dominant approach in LLM-based solutions for ARC-AGI. Today, all top LLM-based transduction approaches for ARC-AGI leverage TTT, and there does not exist any <span class="ltx_text ltx_font_italic" id="S3.SS2.p1.1.1">static inference</span>-style transduction solution that scores above 11%. This stark gap highlights the inability of the classical deep learning paradigm to generalize to novel tasks.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p2">
+<p class="ltx_p" id="S3.SS2.p2.1">TTT, in this context, involves fine-tuning a pretrained LLM on the demonstration pairs of each task instance seen at test time, effectively creating a different variant of the base model for each task. The model is then prompted to directly predict the output grid (transduction).</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p3">
+<p class="ltx_p" id="S3.SS2.p3.1">Interestingly, TTT can be seen as conceptually similar to program search, albeit at the opposite end of the memorization/recombination spectrum. Both involve recombining pre-existing building blocks to solve a task. Program search typically employs deep recombination of a small set of generic programming primitives. TTT, on the other hand, utilizes a vast number of specialized “building blocks” (vector functions found in the weights of the pretrained LLM) and performs shallow recombination through test-time gradient descent.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p4">
+<p class="ltx_p" id="S3.SS2.p4.1">Key aspects of the application of TTT to ARC-AGI include:</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p5">
+<ul class="ltx_itemize" id="S3.I3">
+<li class="ltx_item" id="S3.I3.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I3.i1.p1">
+<p class="ltx_p" id="S3.I3.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I3.i1.p1.1.1">Data augmentation and alternative datasets</span>: Given the limited size of the ARC-AGI-1 dataset, successful TTT relies heavily on increasing the amount of ARC-AGI-like data available for pretraining, either by using alternative datasets like ARC-Heavy/ARC-Potpourri (a combined dataset comprising 400,000 additional ARC-like tasks released by Ellis et al.  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib19" title="">19</a></cite>]) and Re-ARC (a programmatic implementation of the ARC-AGI training set allowing infinite sampling of new instances of the 400 training tasks, released by Hodel  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib13" title="">13</a></cite>]), or by carefully designed data augmentations. The ARChitects  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib10" title="">10</a></cite>], for example, introduced novel augmentations and a selection criterion based on the stability of generated solutions under these augmentations.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I3.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I3.i2.p1">
+<p class="ltx_p" id="S3.I3.i2.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I3.i2.p1.1.1">Fine-tuning strategies</span>: Both LoRA fine-tuning  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib14" title="">14</a></cite>] and full fine-tuning have been explored for adapting LLMs at test time. Fine-tuning is performed on augmented demonstration pairs derived from the specific test instance considered.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I3.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I3.i3.p1">
+<p class="ltx_p" id="S3.I3.i3.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I3.i3.p1.1.1">Specialized 2D-aware architectures</span>: Effective TTT often leverages specialized transformer architectures tailored for visual reasoning. This includes employing 2D attention mechanisms or 2D position encodings (as seen in the Puget/NVIDIA “A 2D nGPT Model for ARC Prize”  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib22" title="">22</a></cite>]) to better capture spatial relationships within the input grids.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p6">
+<p class="ltx_p" id="S3.SS2.p6.1">Examples of TTT used in ARC Prize 2024:</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p7">
+<ul class="ltx_itemize" id="S3.I4">
+<li class="ltx_item" id="S3.I4.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I4.i1.p1">
+<p class="ltx_p" id="S3.I4.i1.p1.1">OmniARC (Barbadillo  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib3" title="">3</a></cite>]): A Qwen2.5-0.5B-Instruct model pretrained on multiple program induction tasks and further fine-tuned at test time with augmented ARC data. They combine this with a program synthesis approach for a competitive ensemble.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I4.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I4.i2.p1">
+<p class="ltx_p" id="S3.I4.i2.p1.1">Akyürek et al.  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib1" title="">1</a></cite>]: An 8B parameter model using TTT achieved 53% accuracy on the public evaluation set.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I4.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I4.i3.p1">
+<p class="ltx_p" id="S3.I4.i3.p1.1">MindsAI  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib20" title="">20</a></cite>]: A Salesforce T5 series model pretrained on the public evaluation set and synthetic data, is further fine-tuned at test time on each private task.</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I4.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I4.i4.p1">
+<p class="ltx_p" id="S3.I4.i4.p1.1">ARChitects  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib10" title="">10</a></cite>]: A NeMo-Minitron-8B foundation model with extensive data augmentation and a novel selection criterion based on solution stability under augmentations.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p8">
+<p class="ltx_p" id="S3.SS2.p8.1">A variant of TTT involves searching in the latent space of an LLM as in Bonnet and MacFarlane  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib4" title="">4</a></cite>]. This approach uses random search and gradient descent to find better program representations within the model’s latent space – a novel take on test-time adaptation that is neither fine-tuning nor discrete search.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS2.p9">
+<p class="ltx_p" id="S3.SS2.p9.1">Overall, we expect test-time training will be the primary technique for LLM-based AI systems to improve performance on tasks outside of what they were pretrained on. It’s harder to incorporate TTT into production systems compared to program synthesis, so we expect it won’t be productionized for a couple of years – but it, or a derivative, should become popular from 2026 onwards.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S3.SS3">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">3.3 </span>Combining Program Synthesis with Transduction</h3>
+<div class="ltx_para ltx_noindent" id="S3.SS3.p1">
+<p class="ltx_p" id="S3.SS3.p1.1">There are broadly two ways to approach ARC-AGI:</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS3.p2">
+<ul class="ltx_itemize" id="S3.I5">
+<li class="ltx_item" id="S3.I5.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S3.I5.i1.p1">
+<p class="ltx_p" id="S3.I5.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I5.i1.p1.1.1">Program synthesis, or “induction”</span>: Based on the demonstration pairs of a test task, find a program or function that appears to turn the input grids into their corresponding output grids, then apply the program to the test input grid(s).</p>
+</div>
+</li>
+<li class="ltx_item" id="S3.I5.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S3.I5.i2.p1">
+<p class="ltx_p" id="S3.I5.i2.p1.1"><span class="ltx_text ltx_font_bold" id="S3.I5.i2.p1.1.1">Transduction</span>: Based on the demonstration pairs of a test task and an input grid, directly predict the corresponding output, for instance, by prompting an LLM with the task description and the test input.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS3.p3">
+<p class="ltx_p" id="S3.SS3.p3.1">As soon as transduction-based approaches started scoring above zero (in late 2023, pioneered by Jack Cole and Mohamed Osman) researchers noticed that program search and transduction were able to solve significantly distinct sets of tasks. This issue was later investigated in detail by Li et al. in “Combining Induction and Transduction for Abstract Reasoning”  [<cite class="ltx_cite ltx_citemacro_citet"><a class="ltx_ref" href="https://arxiv.org/html/2412.04604v2#bib.bib19" title="">19</a></cite>].</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S3.SS3.p4">
+<p class="ltx_p" id="S3.SS3.p4.1">Today, all top scores (e.g., Akyürek and Berman on the public leaderboard, and the ARChitects and Barbadillo on the Kaggle leaderboard) use a combination of transduction and induction. The best transduction-only and induction-only single submissions score around 40%, so only an ensemble of both can compete for the state of the art.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S4">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">4 </span>Future</h2>
+<div class="ltx_para ltx_noindent" id="S4.p1">
+<p class="ltx_p" id="S4.p1.1">We have committed to running ARC Prize annually until the ARC-AGI benchmark is defeated and a public reference solution is shared. ARC Prize 2024 was a large-scale experiment that we consider highly successful, and we aspire to grow ARC Prize from its experimental origins into a durable north star for AGI. We are applying lessons learned during ARC Prize 2024 to inform future versions of both the competition and the benchmark.</p>
+</div>
+<section class="ltx_subsection" id="S4.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.1 </span>ARC Prize: 2025 and Beyond</h3>
+<div class="ltx_para ltx_noindent" id="S4.SS1.p1">
+<p class="ltx_p" id="S4.SS1.p1.1">We’re excited that ARC Prize catalyzed significant attention towards new ideas for AGI. We had expected ARC Prize to drive academics, independent researchers, and big labs alike to give renewed attention towards ARC-AGI. But we were surprised to the degree that well-funded AI research startups would change their roadmaps to prioritize beating the benchmark. We are now aware of at least seven distinct efforts to solve ARC-AGI by organizations that have greater than $1M in funding, including Basis AI (<a class="ltx_ref ltx_url ltx_font_typewriter" href="basis.ai" title="">basis.ai</a>), Tufa Labs (<a class="ltx_ref ltx_url ltx_font_typewriter" href="tufalabs.ai" title="">tufalabs.ai</a>), Agemo (<a class="ltx_ref ltx_url ltx_font_typewriter" href="agemo.ai" title="">agemo.ai</a>), and Symbolica (<a class="ltx_ref ltx_url ltx_font_typewriter" href="symbolica.ai" title="">symbolica.ai</a>).</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S4.SS1.p2">
+<p class="ltx_p" id="S4.SS1.p2.1">All of these groups do not share the same incentives (e.g., progress prizes would not be sufficient to incentivize sharing for venture-funded startups and large corporate labs), and we plan to redesign the 2025 edition of the competition to account for this. Our goal is to provide the best directional compass towards AGI across the full spectrum of AI research actors, from academic labs to startups to big labs.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S4.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">4.2 </span>ARC-AGI-2</h3>
+<div class="ltx_para ltx_noindent" id="S4.SS2.p1">
+<p class="ltx_p" id="S4.SS2.p1.1">The ARC-AGI-1 private evaluation set has been unchanged since 2019, and it is known to suffer from a number of flaws. First of all, the private evaluation set is limited to only 100 tasks. These 100 tasks have been used by all four ARC-AGI competitions for reporting intermediate leaderboard scores, and, as a result, on the order of 10,000 private evaluation set scores have been reported to participants so far. This presents a significant risk of overfitting, since each score has the potential to extract a tiny but non-zero amount of information about the content of the hidden tasks. The benchmark’s reliability can be improved by increasing the sample size and using two separate datasets: one for intermediate leaderboard scores (a larger semi-private evaluation set) and another for final scoring (a larger private evaluation set). This approach eliminates the risk of overfitting to the private evaluation set.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S4.SS2.p2">
+<p class="ltx_p" id="S4.SS2.p2.1">Further, while 20% represented the highest score by any single submission in 2020, an analysis of all 2020 submissions found that 49% of the private evaluation set was solved by at least one team (all of which were using some variation of brute-force program search.) This suggests that a large fraction of the ARC-AGI-1 dataset is overly susceptible to these kinds of brute-force program search techniques and therefore does not carry a useful signal towards AGI. A sufficient fraction of the dataset has proven interesting enough, and that’s why ARC-AGI remains unsolved.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S4.SS2.p3">
+<p class="ltx_p" id="S4.SS2.p3.1">Finally, anecdotal evidence suggests that the different evaluation datasets are not drawn from a consistent human difficulty distribution, which makes score comparisons across evaluations challenging.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S4.SS2.p4">
+<p class="ltx_p" id="S4.SS2.p4.1">To address these issues while retaining the familiar task format of ARC-AGI, we are actively working on ARC-AGI-2 and our intention is to launch the new dataset along with the 2025 competition.</p>
+</div>
+</section>
+</section>
+<section class="ltx_section" id="S5">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">5 </span>Conclusion</h2>
+<div class="ltx_para ltx_noindent" id="S5.p1">
+<p class="ltx_p" id="S5.p1.1">ARC Prize 2024 was a highly successful experiment – awareness of the benchmark was raised significantly and several new approaches have emerged, bringing the state of the art from 33% to 55.5%. However, ARC-AGI remains undefeated – still by a considerable margin – especially considering that a score of 49% was technically achievable with basic brute-force program search as early as 2020. New ideas are still needed to build AGI. The fact that ARC-AGI survived five months of intense scrutiny with an outstanding $600,000 grand prize and hundreds of thousands of dollars in additional prizes is strong evidence that the solution does not yet exist. We’re inspired, proud, and hopeful that ARC-AGI has played an important role in shifting attention towards new research ideas. Our belief is the team that will eventually build AGI is thinking about ARC-AGI today, and we’re committed to stewarding this attention as a north star towards AGI.</p>
+</div>
+</section>
+<section class="ltx_section" id="S6">
+<h2 class="ltx_title ltx_title_section">
+<span class="ltx_tag ltx_tag_section">6 </span>Appendix</h2>
+<section class="ltx_subsection" id="S6.SS1">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">6.1 </span>The ARC-AGI Ecosystem</h3>
+<div class="ltx_para ltx_noindent" id="S6.SS1.p1">
+<p class="ltx_p" id="S6.SS1.p1.1">ARC Prize has inspired a community of researchers and developers who have contributed valuable tools, datasets, and repositories to support both competition participants and the greater AI community.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S6.SS1.p2">
+<ul class="ltx_itemize" id="S6.I1">
+<li class="ltx_item" id="S6.I1.i1" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i1.p1">
+<p class="ltx_p" id="S6.I1.i1.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i1.p1.1.1">ARC-DSL</span> - A domain-specific language for working with ARC-AGI tasks: <a class="ltx_ref ltx_href" href="https://github.com/michaelhodel/arc-dsl" title="">GitHub Repository</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i2" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i2.p1">
+<p class="ltx_p" id="S6.I1.i2.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i2.p1.1.1">ConceptARC</span> - Benchmark in the ARC-AGI domain that systematically assesses abstraction and generalization abilities on a number of basic spatial and semantic “concept groups”: <a class="ltx_ref ltx_href" href="https://github.com/victorvikram/ConceptARC?tab=readme-ov-file" title="">GitHub Repository</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i3" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i3.p1">
+<p class="ltx_p" id="S6.I1.i3.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i3.p1.1.1">RE-ARC</span> - A repository to procedurally generate examples for the ARC-AGI training tasks: <a class="ltx_ref ltx_href" href="https://github.com/michaelhodel/re-arc" title="">GitHub Repository</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i4" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i4.p1">
+<p class="ltx_p" id="S6.I1.i4.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i4.p1.1.1">Bootstrapping ARC</span> - Tools for generating synthetic ARC-AGI problems: <a class="ltx_ref ltx_href" href="https://github.com/xu3kev/BARC" title="">GitHub Repository</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i5" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i5.p1">
+<p class="ltx_p" id="S6.I1.i5.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i5.p1.1.1">arcsolver</span> - A Python library for automatically solving ARC challenges using Claude and object-centric modeling: <a class="ltx_ref ltx_href" href="https://github.com/agemoai/arcsolver" title="">GitHub Repository</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i6" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i6.p1">
+<p class="ltx_p" id="S6.I1.i6.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i6.p1.1.1">ARC Interactive</span> - An interactive web-based tool for engaging with ARC-AGI tasks: <a class="ltx_ref ltx_href" href="https://neoneye.github.io/arc/" title="">Web Tool</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i7" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i7.p1">
+<p class="ltx_p" id="S6.I1.i7.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i7.p1.1.1">Arckit</span> - Python and command-line tools for easily working with the Abstraction &amp; Reasoning Corpus: <a class="ltx_ref ltx_href" href="https://github.com/mxbi/arckit" title="">GitHub Repository</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i8" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i8.p1">
+<p class="ltx_p" id="S6.I1.i8.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i8.p1.1.1">The ARC Game</span> - UI interface for ARC-AGI Tasks: <a class="ltx_ref ltx_href" href="https://volotat.github.io/ARC-Game/" title="">Web Interface</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i9" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para" id="S6.I1.i9.p1">
+<p class="ltx_p" id="S6.I1.i9.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i9.p1.1.1">ARC Gym</span> - A data generation framework to help research and develop a solution to the problems of compositional generalization and efficient search: <a class="ltx_ref ltx_href" href="https://github.com/SimonOuellette35/ARC_gym" title="">GitHub Repository</a></p>
+</div>
+</li>
+<li class="ltx_item" id="S6.I1.i10" style="list-style-type:none;">
+<span class="ltx_tag ltx_tag_item">•</span>
+<div class="ltx_para ltx_noindent" id="S6.I1.i10.p1">
+<p class="ltx_p" id="S6.I1.i10.p1.1"><span class="ltx_text ltx_font_bold" id="S6.I1.i10.p1.1.1">Open Source Kaggle Notebooks</span> - Hundreds of publicly shared Kaggle submissions for ARC Prize 2024: <a class="ltx_ref ltx_href" href="https://www.kaggle.com/competitions/arc-prize-2024/code" title="">Kaggle Competition Code</a></p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ltx_para ltx_noindent" id="S6.SS1.p3">
+<p class="ltx_p" id="S6.SS1.p3.1">Numerous other resources are listed in the <a class="ltx_ref ltx_href" href="https://arcprize.org/guide#resources" title="">official ARC Prize Technical Guide</a>.</p>
+</div>
+</section>
+<section class="ltx_subsection" id="S6.SS2">
+<h3 class="ltx_title ltx_title_subsection">
+<span class="ltx_tag ltx_tag_subsection">6.2 </span>Acknowledgments</h3>
+<div class="ltx_para ltx_noindent" id="S6.SS2.p1">
+<p class="ltx_p" id="S6.SS2.p1.1">ARC Prize builds on the legacy of earlier ARC-AGI competitions: the 2020 competition on Kaggle as well as the 2022 and 2023 “ARCathons”, which were a collaboration between François Chollet and the Davos-based non-profit AI lab, Lab42. We are grateful to the Lab42 team – Pascal Kaufmann, Rolf Pfister, Oliver Schmid, and Hansueli Jud – for their expertise and support in facilitating a smooth transition for the ARC-AGI community. Their contributions were significant in facilitating a bigger, bolder competition and advancing initiatives like ARC-AGI-2.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S6.SS2.p2">
+<p class="ltx_p" id="S6.SS2.p2.1">We would also like to recognize the dedication of past ARCathon participants, who not only championed the benchmark but whose prior work brought new members of the community quickly up to speed. In particular, we thank Michael Hodel, Jack Cole, Mohamed Osman, and Simon Ouellette for their ongoing efforts to develop ARC-AGI solutions. Special recognition is due to Simon Strandgaard for his exceptional role as a community ambassador and prolific open-source contributor.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S6.SS2.p3">
+<p class="ltx_p" id="S6.SS2.p3.1">ARC Prize would have not been possible without the support of the Kaggle team. Kaggle plays a critical role in the Artificial and Machine Learning ecosystem. We would like to thank Addison Howard, Walter Reade, Maggie Demkin and Elizabeth Park for the support throughout the 2024 competition.</p>
+</div>
+<div class="ltx_para ltx_noindent" id="S6.SS2.p4">
+<p class="ltx_p" id="S6.SS2.p4.1">Finally, we extend our deepest gratitude to all participants in ARC Prize 2024, especially those who shared their work with the community. Your dedication advances the broader field of AI, bringing us closer to realizing the transformative potential of AGI for humanity.</p>
+</div>
+</section>
+</section>
+<section class="ltx_bibliography" id="bib">
+<h2 class="ltx_title ltx_title_bibliography">References</h2>
+<ul class="ltx_biblist">
+<li class="ltx_bibitem" id="bib.bib1">
+<span class="ltx_tag ltx_tag_bibitem">1.</span>
+<span class="ltx_bibblock">
+Ekin Akyürek, Mehul Damani, Linlu Qiu, Han Guo, Yoon Kim, and Jacob Andreas.
+
+</span>
+<span class="ltx_bibblock">The Surprising Effectiveness of Test-Time Training for Abstract Reasoning.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://arxiv.org/abs/2411.07279" title="">https://arxiv.org/abs/2411.07279</a>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib2">
+<span class="ltx_tag ltx_tag_bibitem">2.</span>
+<span class="ltx_bibblock">
+AlphaProof and AlphaGeometry teams.
+
+</span>
+<span class="ltx_bibblock">AI achieves silver-medal standard solving International Mathematical Olympiad problems.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/" title="">https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/</a>, July 2024.
+
+</span>
+<span class="ltx_bibblock">Accessed: 2024-12-04.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib3">
+<span class="ltx_tag ltx_tag_bibitem">3.</span>
+<span class="ltx_bibblock">
+Guillermo Barbadillo.
+
+</span>
+<span class="ltx_bibblock">Solution Summary for ARC24.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://ironbar.github.io/arc24/05_Solution_Summary/" title="">https://ironbar.github.io/arc24/05_Solution_Summary/</a>, 2024.
+
+</span>
+<span class="ltx_bibblock">Accessed: 2024-11-27.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib4">
+<span class="ltx_tag ltx_tag_bibitem">4.</span>
+<span class="ltx_bibblock">
+Clément Bonnet and Matthew V. Macfarlane.
+
+</span>
+<span class="ltx_bibblock">Searching Latent Program Spaces.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://github.com/clement-bonnet/lpn/blob/7f86b1d11ea37ba173700dbac8604393eac6da37/paper.pdf" title="">https://github.com/clement-bonnet/lpn/blob/7f86b1d11ea37ba173700dbac8604393eac6da37/paper.pdf</a>, 2024.
+
+</span>
+<span class="ltx_bibblock">Proposes Latent Program Network (LPN), an algorithm for program induction applied to the ARC-AGI benchmark.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib5">
+<span class="ltx_tag ltx_tag_bibitem">5.</span>
+<span class="ltx_bibblock">
+François Chollet.
+
+</span>
+<span class="ltx_bibblock"><span class="ltx_text ltx_font_italic" id="bib.bib5.1.1">Deep Learning with Python</span>.
+
+</span>
+<span class="ltx_bibblock">Manning Publications Co., Shelter Island, NY, 2017.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib6">
+<span class="ltx_tag ltx_tag_bibitem">6.</span>
+<span class="ltx_bibblock">
+François Chollet.
+
+</span>
+<span class="ltx_bibblock">Abstraction and Reasoning Corpus for Artificial General Intelligence (ARC-AGI).
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://github.com/fchollet/ARC-AGI" title="">https://github.com/fchollet/ARC-AGI</a>, 2019.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib7">
+<span class="ltx_tag ltx_tag_bibitem">7.</span>
+<span class="ltx_bibblock">
+François Chollet.
+
+</span>
+<span class="ltx_bibblock">On the Measure of Intelligence.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://arxiv.org/abs/1911.01547" title="">https://arxiv.org/abs/1911.01547</a>, 2019.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib8">
+<span class="ltx_tag ltx_tag_bibitem">8.</span>
+<span class="ltx_bibblock">
+François Chollet.
+
+</span>
+<span class="ltx_bibblock">AAAI Fall Symposium Talk. “Abstraction &amp; Reasoning: What Deep Learning can do, what it can’t, and what we can try next”.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://docs.google.com/presentation/d/1yqE5AYS4l9mzn17WjnSKEmvqydgw-CsAYrs_TPClOFA" title="">https://docs.google.com/presentation/d/1yqE5AYS4l9mzn17WjnSKEmvqydgw-CsAYrs_TPClOFA</a>, 2020.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib9">
+<span class="ltx_tag ltx_tag_bibitem">9.</span>
+<span class="ltx_bibblock">
+François Chollet, Katherine Tong, Walter Reade, and Julia Elliott.
+
+</span>
+<span class="ltx_bibblock">Abstraction and Reasoning Challenge.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://kaggle.com/competitions/abstraction-and-reasoning-challenge" title="">https://kaggle.com/competitions/abstraction-and-reasoning-challenge</a>, 2020.
+
+</span>
+<span class="ltx_bibblock">Kaggle.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib10">
+<span class="ltx_tag ltx_tag_bibitem">10.</span>
+<span class="ltx_bibblock">
+Daniel Franzen, Jan Disselhoff, and David Hartmann.
+
+</span>
+<span class="ltx_bibblock">The LLM ARChitect: Solving ARC-AGI Is A Matter of Perspective.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://github.com/da-fr/arc-prize-2024/blob/main/the_architects.pdf" title="">https://github.com/da-fr/arc-prize-2024/blob/main/the_architects.pdf</a>, 2024.
+
+</span>
+<span class="ltx_bibblock">Achieved 53.5 points on the hidden test set and solved 72.5/100 tasks in the public evaluation set during ARC-Challenge 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib11">
+<span class="ltx_tag ltx_tag_bibitem">11.</span>
+<span class="ltx_bibblock">
+Ryan Greenblatt.
+
+</span>
+<span class="ltx_bibblock">Submission for ARC Prize.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://www.kaggle.com/code/rgreenblatt/rg-basic-ported-submission?scriptVersionId=184981551" title="">https://www.kaggle.com/code/rgreenblatt/rg-basic-ported-submission?scriptVersionId=184981551</a>, 2024.
+
+</span>
+<span class="ltx_bibblock">Achieved 42% on the public evaluation leaderboard using a LLM-guided program synthesis approach.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib12">
+<span class="ltx_tag ltx_tag_bibitem">12.</span>
+<span class="ltx_bibblock">
+Michael Hodel.
+
+</span>
+<span class="ltx_bibblock">ARC-DSL: A Domain-Specific Language for Solving ARC Tasks.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://github.com/michaelhodel/arc-dsl" title="">https://github.com/michaelhodel/arc-dsl</a>, 2024.
+
+</span>
+<span class="ltx_bibblock">Contains a DSL for solving ARC tasks, proof-of-concept solvers, and a detailed write-up.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib13">
+<span class="ltx_tag ltx_tag_bibitem">13.</span>
+<span class="ltx_bibblock">
+Michael Hodel.
+
+</span>
+<span class="ltx_bibblock">RE-ARC: Reverse-Engineering the Abstraction and Reasoning Corpus.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://github.com/michaelhodel/re-arc" title="">https://github.com/michaelhodel/re-arc</a>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib14">
+<span class="ltx_tag ltx_tag_bibitem">14.</span>
+<span class="ltx_bibblock">
+Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen.
+
+</span>
+<span class="ltx_bibblock">LoRA: Low-Rank Adaptation of Large Language Models.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://arxiv.org/abs/2106.09685" title="">https://arxiv.org/abs/2106.09685</a>, 2021.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib15">
+<span class="ltx_tag ltx_tag_bibitem">15.</span>
+<span class="ltx_bibblock">
+Mike Knoop, François Chollet, Bryan Landers, and Greg Kamradt.
+
+</span>
+<span class="ltx_bibblock">ARC Prize.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://arcprize.org/" title="">https://arcprize.org/</a>, 2024.
+
+</span>
+<span class="ltx_bibblock">Accessed in 2024. Hosts: Mike Knoop, François Chollet. Operations: Bryan Landers, Greg Kamradt.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib16">
+<span class="ltx_tag ltx_tag_bibitem">16.</span>
+<span class="ltx_bibblock">
+Lab42.
+
+</span>
+<span class="ltx_bibblock">ARCathon 2022.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://lab42.global/past-challenges/2022-arcathon/" title="">https://lab42.global/past-challenges/2022-arcathon/</a>, 2022.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib17">
+<span class="ltx_tag ltx_tag_bibitem">17.</span>
+<span class="ltx_bibblock">
+Lab42.
+
+</span>
+<span class="ltx_bibblock">ARCathon 2023.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://lab42.global/past-challenges/2023-arcathon/" title="">https://lab42.global/past-challenges/2023-arcathon/</a>, 2023.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib18">
+<span class="ltx_tag ltx_tag_bibitem">18.</span>
+<span class="ltx_bibblock">
+Solim LeGris, Wai Keen Vong, Brenden M. Lake, and Todd M. Gureckis.
+
+</span>
+<span class="ltx_bibblock">H-ARC: A Robust Estimate of Human Performance on the Abstraction and Reasoning Corpus Benchmark.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://arxiv.org/abs/2409.01374" title="">https://arxiv.org/abs/2409.01374</a>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib19">
+<span class="ltx_tag ltx_tag_bibitem">19.</span>
+<span class="ltx_bibblock">
+Wen-Ding Li, Keya Hu, Carter Larsen, Yuqing Wu, Simon Alford, Caleb Woo, Spencer M. Dunn, Hao Tang, Michelangelo Naim, Dat Nguyen, Wei-Long Zheng, Zenna Tavares, Yewen Pu, and Kevin Ellis.
+
+</span>
+<span class="ltx_bibblock">Combining Induction and Transduction for Abstract Reasoning.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://arxiv.org/abs/2411.02272" title="">https://arxiv.org/abs/2411.02272</a>, 2024.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib20">
+<span class="ltx_tag ltx_tag_bibitem">20.</span>
+<span class="ltx_bibblock">
+led by Jack Cole MindsAI Team.
+
+</span>
+<span class="ltx_bibblock">MindsAI Submission for ARC Challenge 2024.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://www.kaggle.com/jcole75" title="">https://www.kaggle.com/jcole75</a>, 2024.
+
+</span>
+<span class="ltx_bibblock">ARC Challenge 2024 submission by the MindsAI team.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib21">
+<span class="ltx_tag ltx_tag_bibitem">21.</span>
+<span class="ltx_bibblock">
+Simon Ouellette.
+
+</span>
+<span class="ltx_bibblock">Towards Efficient Neurally-Guided Program Induction for ARC-AGI.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://drive.google.com/file/d/1sFlK3mhz8kH2agdE379o0ODQWYkrSD0b/view" title="">https://drive.google.com/file/d/1sFlK3mhz8kH2agdE379o0ODQWYkrSD0b/view</a>, 2024.
+
+</span>
+<span class="ltx_bibblock">Explores neurally-guided program induction techniques for the ARC-AGI benchmark.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib22">
+<span class="ltx_tag ltx_tag_bibitem">22.</span>
+<span class="ltx_bibblock">
+Jean-Francois Puget.
+
+</span>
+<span class="ltx_bibblock">A 2D nGPT Model for ARC Prize.
+
+</span>
+<span class="ltx_bibblock"><a class="ltx_ref ltx_url ltx_font_typewriter" href="https://github.com/jfpuget/ARC-AGI-Challenge-2024/blob/main/arc.pdf" title="">https://github.com/jfpuget/ARC-AGI-Challenge-2024/blob/main/arc.pdf</a>, November 2024.
+
+</span>
+<span class="ltx_bibblock">Presented as a solution to the ARC Prize 2024 competition on Kaggle. Published by NVIDIA.
+
+</span>
+</li>
+<li class="ltx_bibitem" id="bib.bib23">
+<span class="ltx_tag ltx_tag_bibitem">23.</span>
+<span class="ltx_bibblock">
+Elizabeth S. Spelke and Katherine D. Kinzler.
+
+</span>
+<span class="ltx_bibblock">Core knowledge.
+
+</span>
+<span class="ltx_bibblock"><span class="ltx_text ltx_font_italic" id="bib.bib23.1.1">Developmental science</span>, pages 89–96, 2007.
+
+</span>
+</li>
+</ul>
+</section>
+<div class="ltx_pagination ltx_role_newpage"></div>
+</article>
+</div>
+<footer class="ltx_page_footer">
+<div class="ltx_page_logo">Generated  on Wed Jan  8 05:26:15 2025 by <a class="ltx_LaTeXML_logo" href="http://dlmf.nist.gov/LaTeXML/"><span style="letter-spacing:-0.2em; margin-right:0.1em;">L<span class="ltx_font_smallcaps" style="position:relative; bottom:2.2pt;">a</span>T<span class="ltx_font_smallcaps" style="font-size:120%;position:relative; bottom:-0.2ex;">e</span></span><span style="font-size:90%; position:relative; bottom:-0.2ex;">XML</span><img alt="Mascot Sammy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAOCAYAAAD5YeaVAAAAAXNSR0IArs4c6QAAAAZiS0dEAP8A/wD/oL2nkwAAAAlwSFlzAAALEwAACxMBAJqcGAAAAAd0SU1FB9wKExQZLWTEaOUAAAAddEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIFRoZSBHSU1Q72QlbgAAAdpJREFUKM9tkL+L2nAARz9fPZNCKFapUn8kyI0e4iRHSR1Kb8ng0lJw6FYHFwv2LwhOpcWxTjeUunYqOmqd6hEoRDhtDWdA8ApRYsSUCDHNt5ul13vz4w0vWCgUnnEc975arX6ORqN3VqtVZbfbTQC4uEHANM3jSqXymFI6yWazP2KxWAXAL9zCUa1Wy2tXVxheKA9YNoR8Pt+aTqe4FVVVvz05O6MBhqUIBGk8Hn8HAOVy+T+XLJfLS4ZhTiRJgqIoVBRFIoric47jPnmeB1mW/9rr9ZpSSn3Lsmir1fJZlqWlUonKsvwWwD8ymc/nXwVBeLjf7xEKhdBut9Hr9WgmkyGEkJwsy5eHG5vN5g0AKIoCAEgkEkin0wQAfN9/cXPdheu6P33fBwB4ngcAcByHJpPJl+fn54mD3Gg0NrquXxeLRQAAwzAYj8cwTZPwPH9/sVg8PXweDAauqqr2cDjEer1GJBLBZDJBs9mE4zjwfZ85lAGg2+06hmGgXq+j3+/DsixYlgVN03a9Xu8jgCNCyIegIAgx13Vfd7vdu+FweG8YRkjXdWy329+dTgeSJD3ieZ7RNO0VAXAPwDEAO5VKndi2fWrb9jWl9Esul6PZbDY9Go1OZ7PZ9z/lyuD3OozU2wAAAABJRU5ErkJggg=="/></a>
+</div></footer>
+</div>
+</body>
+</html>
